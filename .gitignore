@@ -7,3 +7,9 @@ _*.png
 _*.html
 _edgeprof/
 .sessions/
+
+home/
+_qr.py
+_dec.py
+_card*.ps1
+_qr.png
