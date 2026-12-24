@@ -1,0 +1,9 @@
+# 临时文件与本地草稿
+_qr*.png
+_qr*.py
+_*.ps1
+_check.js
+_*.png
+_*.html
+_edgeprof/
+.sessions/
