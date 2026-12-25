@@ -51,7 +51,8 @@ header.topbar{
   box-shadow:0 2px 6px rgba(168,51,31,.35);
 }
 .brand small{font-family:var(--sans);font-weight:400;font-size:11px;color:var(--ink-3);letter-spacing:0;display:block;line-height:1.2}
-nav.mainnav{display:flex;gap:4px;margin-left:auto}
+.topbar-in{position:relative}
+nav.mainnav{display:flex;gap:4px;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
 nav.mainnav a{
   padding:7px 14px;border-radius:999px;font-size:14px;color:var(--ink-2);
   transition:.18s;white-space:nowrap;
@@ -71,6 +72,8 @@ nav.mainnav a.on{background:var(--ink);color:#fff}
 }
 .hero h1 em{font-style:normal;color:var(--red)}
 .hero p.sub{margin:0 auto;max-width:660px;color:var(--ink-2);font-size:15px}
+.ledger{max-width:760px;margin:12px auto 0;font-size:12.5px;line-height:1.8;color:var(--ink-3);text-align:left;background:var(--paper-2);border:1px dashed var(--line);border-radius:10px;padding:10px 14px}
+@media(max-width:520px){.ledger{font-size:12px;padding:9px 11px}}
 .stats{display:flex;justify-content:center;gap:0;flex-wrap:wrap;margin:30px auto 0;border:1px solid var(--line);border-radius:14px;background:var(--paper-2);max-width:760px;overflow:hidden;box-shadow:var(--shadow)}
 .stats div{flex:1 1 120px;padding:14px 8px;border-right:1px solid var(--line)}
 .stats div:last-child{border-right:0}
@@ -230,6 +233,24 @@ nav.mainnav a.on{background:var(--ink);color:#fff}
 .rub .cap{padding:14px 16px 16px}
 .rub .cap b{display:block;font-family:var(--serif);font-size:15.5px;margin-bottom:4px}
 .rub .cap span{font-size:12.5px;color:var(--ink-3);line-height:1.7;display:block}
+.rub{display:block;color:inherit;text-decoration:none;transition:transform .16s,box-shadow .16s}
+.rub:hover{transform:translateY(-2px);box-shadow:0 16px 34px rgba(29,26,22,.16)}
+.rub .cap .more{display:inline-block;margin-top:8px;font-size:12px;color:var(--red)}
+/* ---- 碑拓详情：缩放查看 ---- */
+.rubview{background:#15130f;border:1px solid #2c2822;border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.zv{position:relative;height:min(68vh,540px);overflow:hidden;background:#0d0c0a;touch-action:none;cursor:grab}
+.zv.drag{cursor:grabbing}
+.zv img{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;will-change:transform;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.zvtools{display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1d1a15;border-top:1px solid #2c2822;color:#e8dfcc;flex-wrap:wrap}
+.zvtools button{background:#2a251d;color:#f0e6d2;border:1px solid #3d372d;border-radius:8px;padding:7px 12px;font-size:14px;line-height:1;min-width:42px}
+.zvtools button:active{background:#3a3329}
+.zvtools .pct{font-size:12.5px;color:#b9ac93;min-width:50px;text-align:center;font-variant-numeric:tabular-nums}
+.zvtools a{margin-left:auto;font-size:12.5px;color:#e0c07a;text-decoration:none;border-bottom:1px dashed #6b5a3a;padding-bottom:2px;white-space:nowrap}
+.zvhint{font-size:11.5px;color:#8d8272;padding:0 12px 10px;background:#1d1a15;line-height:1.7}
+.zvthumbs{display:flex;gap:8px;padding:10px 12px;background:#1d1a15;overflow-x:auto}
+.zvthumbs a{flex:0 0 82px;border:1px solid #3d372d;border-radius:8px;overflow:hidden;opacity:.55}
+.zvthumbs a.on{opacity:1;border-color:#c9a25c;box-shadow:0 0 0 2px rgba(201,162,92,.25)}
+.zvthumbs img{width:80px;height:56px;object-fit:cover;display:block}
 
 /* ===== 知识页 ===== */
 .two-col{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:8px}
@@ -256,7 +277,9 @@ footer b{color:var(--ink-2)}
 @media (max-width:900px){
   .d-layout{grid-template-columns:1fr}
   .hero{padding:36px 0 18px}
-  .topbar-in{height:56px;gap:10px}
+  .topbar-in{height:auto;padding:10px 0 8px;flex-direction:column;align-items:stretch;gap:8px}
+  .brand{flex:none}
+  nav.mainnav{position:static;left:auto;top:auto;transform:none;width:100%;justify-content:safe center;overflow-x:auto}
   nav.mainnav a{padding:6px 10px;font-size:13px}
   .brand{font-size:16px}
   .brand small{display:none}
@@ -322,7 +345,7 @@ footer b{color:var(--ink-2)}
   .topbar-in{height:auto;padding:10px 0 8px;flex-direction:column;align-items:stretch;gap:8px}
   .brand{font-size:16px;gap:8px}
   .brand .seal{width:28px;height:28px;font-size:15px;border-radius:6px}
-  nav.mainnav{display:flex;gap:6px;margin-left:0;width:100%;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  nav.mainnav{display:flex;gap:6px;position:static;left:auto;top:auto;transform:none;width:100%;justify-content:safe center;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}
   nav.mainnav::-webkit-scrollbar{display:none}
   nav.mainnav a{flex:none;white-space:nowrap;padding:6px 12px;font-size:13px}
 
@@ -414,15 +437,658 @@ footer b{color:var(--ink-2)}
   .card .ph{width:96px;height:84px}
   .hero h1{font-size:26px}
 }
+
+/* ===== 语音讲解 ===== */
+.alist{display:flex;align-items:center;gap:14px;margin:0 0 18px;padding:13px 15px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.alist .pbtn{flex:0 0 auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--green);color:#fff;font-size:15px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px;transition:.2s}
+.alist .pbtn:active{transform:scale(.94)}
+.alist .body{flex:1;min-width:0}
+.alist .ttl{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;color:var(--ink-3)}
+.alist .ttl b{font-weight:600;color:var(--ink-2);letter-spacing:.02em}
+.alist .bar{position:relative;height:6px;background:#e9dfcd;border-radius:99px;margin:9px 0 0;overflow:hidden;cursor:pointer}
+.alist .bar i{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--green),#4b8271);border-radius:99px;transition:width .18s linear}
+.alist .tm{display:flex;justify-content:space-between;margin-top:6px;font-size:11.5px;color:var(--ink-3);font-variant-numeric:tabular-nums}
+
+/* ===== 实景图集 ===== */
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.gal .g{position:relative;display:block;padding:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#e8dfcd;aspect-ratio:4/3;cursor:zoom-in}
+.gal .g img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
+.gal .g:active img{transform:scale(1.05)}
+.gal .g .n{position:absolute;left:5px;top:5px;font-size:10px;line-height:1.4;color:#fff;background:rgba(18,28,24,.5);padding:1px 5px;border-radius:4px}
+.gal .g .cap{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 5px;font-size:10.5px;line-height:1.35;color:#fff;text-align:left;background:linear-gradient(to top,rgba(10,18,15,.8),rgba(10,18,15,0))}
+.galnote{font-size:12px;color:var(--ink-3);line-height:1.7;margin:11px 0 0}
+.d-hero img{cursor:zoom-in}
+
+/* ===== 图片灯箱 ===== */
+.lb{position:fixed;inset:0;z-index:9999;background:#0a0e0c;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .top{display:flex;align-items:center;gap:10px;padding:12px 16px 6px;color:#f2ece0;font-size:13px}
+.lb .top b{font-weight:600}
+.lb .top .x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-size:15px}
+.lb .stage{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:2px 6px}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.lb .bot{padding:10px 18px calc(env(safe-area-inset-bottom,0px) + 16px);text-align:center;color:#a8a196;font-size:11.5px;line-height:1.7}
+.lb .bot .cap{color:#f2ece0;font-size:13px;margin-bottom:3px}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:60px;border:0;border-radius:9px;background:rgba(255,255,255,.1);color:#fff;font-size:20px;line-height:1}
+.lb .nav.prev{left:5px}.lb .nav.next{right:5px}
+@media(min-width:820px){.gal{grid-template-columns:repeat(4,1fr);gap:10px}}
 </style>
 </head>
 <body>
+
+<style>
+/* ================= 古建知识 · 三维观察 ================= */
+.kfig{position:relative}
+.btn3dwrap{text-align:right;margin:0 0 6px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:2px 0 12px}
+.cols3 .c3{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
+.cols3 .c3 b{font-family:var(--serif);font-size:14.5px}
+.cols3 .c3 span{font-size:12.5px;color:var(--ink-3);line-height:1.7;flex:1}
+.cols3 .c3 .btn3d{align-self:flex-start;margin-top:2px}
+.btn3d{display:inline-flex;align-items:center;gap:6px;background:#2b2620;color:#f4e9d2;border:1px solid #4a4235;border-radius:20px;padding:7px 13px;font-size:12px;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.btn3d::before{content:"⟳";font-size:13px;line-height:1}
+.btn3d:active{background:#3b342a}
+.m3d{position:fixed;inset:0;z-index:9998;background:#100e0b;display:flex;flex-direction:column;color:#efe6d3;overflow:hidden}
+.m3d .hd{display:flex;align-items:center;gap:10px;padding:11px 14px;border-bottom:1px solid #322f28;background:#16140f;flex:none}
+.m3d .hd b{font-family:var(--serif);font-size:15.5px;letter-spacing:.03em;white-space:nowrap}
+.m3d .hd span{font-size:11.5px;color:#a89b85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.m3d .hd .x{margin-left:auto;background:#2c2822;color:#f0e6d2;border:1px solid #454036;border-radius:9px;width:34px;height:34px;font-size:15px;line-height:1}
+.m3d .scene{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;perspective:1500px;perspective-origin:50% 46%;background:radial-gradient(circle at 50% 42%,#2c2822,#14120f 72%)}
+.m3d .scene.drag{cursor:grabbing}
+.m3d .world{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}
+.m3d .bx{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.m3d .bx i{position:absolute;left:0;top:0;display:block;box-sizing:border-box;border:1px solid rgba(66,48,28,.6);background:#bd9668;backface-visibility:visible}
+.m3d .bx i.fz,.m3d .bx i.bz{background:linear-gradient(180deg,#c9a473,#ae8757)}
+.m3d .bx i.sx,.m3d .bx i.nx{background:linear-gradient(180deg,#a8814f,#8e6c3f)}
+.m3d .bx i.ty{background:linear-gradient(180deg,#e0c69b,#c8a877)}
+.m3d .bx i.ny{background:#6b5335}
+.m3d .bx i.fz.tex{background-image:repeating-linear-gradient(90deg,rgba(58,42,26,.5) 0 1px,rgba(0,0,0,0) 1px 7px)}
+.m3d .bx i.sd{background:linear-gradient(180deg,#c09a6b,#9c7748)}
+.m3d .bx i.cp{background:#d6b98c;border-radius:50%}
+.m3d .bx i.tx-wood,.m3d .bx i.tx-tile,.m3d .bx i.tx-stone{background-repeat:repeat;background-size:84px 84px;background-position:center}
+.m3d .bx i.tx-wood{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/DtE8bZHq5og2slxWSGscaAIFnzc")}
+.m3d .bx i.tx-tile{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OlUjbAReuo8YiixYlenc9Fx8nmg")}
+.m3d .bx i.tx-stone{background-image:url("https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/U9gBbYJcZokVXIxgjATcPSR4nlg")}
+.m3d .bx i.tx-wood.sx,.m3d .bx i.tx-wood.nx,.m3d .bx i.tx-tile.sx,.m3d .bx i.tx-tile.nx,.m3d .bx i.tx-stone.sx,.m3d .bx i.tx-stone.nx{filter:brightness(.82)}
+.m3d .bx i.tx-wood.ny,.m3d .bx i.tx-tile.ny,.m3d .bx i.tx-stone.ny{filter:brightness(.66)}
+.m3d .bx i.tx-wood.ty,.m3d .bx i.tx-tile.ty,.m3d .bx i.tx-stone.ty{filter:brightness(1.12)}
+.m3d .ph3mini{position:absolute;right:10px;bottom:10px;width:96px;height:72px;object-fit:cover;border:2px solid #cdb894;border-radius:9px;box-shadow:0 8px 18px rgba(0,0,0,.55);z-index:4;cursor:zoom-in;opacity:.95}
+.m3d .ph3mini[hidden]{display:none}
+.m3d .ph3[hidden]{display:none}
+.m3d .ph3{position:absolute;inset:0;background:#0b0a08;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px 12px 6px;z-index:5}
+.m3d .ph3 img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+.m3d .ph3 .cap{font-size:12px;color:#b6a992;line-height:1.8;margin:9px 2px 4px;text-align:center}
+.m3d .ph3 .x{position:absolute;right:10px;top:10px;background:#2c2822;color:#f0e6d2;border:1px solid #454036;border-radius:9px;width:34px;height:34px;font-size:15px;line-height:1;z-index:6}
+.m3d .bar button#ph3btn.on{background:#8a5a1e;border-color:#b07a2c}
+.m3d .bar{display:flex;align-items:center;gap:7px;padding:9px 12px;background:#1c1a15;border-top:1px solid #322f28;flex-wrap:wrap;flex:none;height:auto;min-height:0;position:relative;z-index:2}
+.m3d .bar button{background:#2a251d;color:#f0e6d2;border:1px solid #3f3930;border-radius:8px;padding:7px 10px;font-size:12.5px;line-height:1;height:auto;min-height:30px;flex:none;box-shadow:none}
+.m3d .bar button.on{background:#a8331f;border-color:#c14a33}
+.m3d .bar .pct{font-size:12px;color:#b6a992;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.m3d .hint{font-size:11.5px;color:#9a8d78;padding:0 12px calc(11px + env(safe-area-inset-bottom,0px));background:#1c1a15;line-height:1.7;flex:none}
+@media (max-width:640px){
+  .m3d .hd b{font-size:14.5px}
+  .m3d .bar button{padding:6px 9px;font-size:12px}
+}
+</style>
+
+<script>
+/* ================= 古建知识 · 三维观察（纯 CSS 3D，无外部依赖） ================= */
+function b3(o){
+  o = o || {};
+  const x=o.x||0, y=o.y||0, z=o.z||0, w=o.w||20, h=o.h||20, d=o.d||20;
+  const rot = o.rx ? ` rotateX(${o.rx}deg)` : (o.rz ? ` rotateZ(${o.rz}deg)` : "");
+  const tex = o.tex ? (o.tex === 1 || o.tex === true ? " tex" : " tx-" + o.tex) : "";
+  const F=[
+    ["fz"+tex, w, h, `translateZ(${d/2}px)`],
+    ["bz"+tex, w, h, `rotateY(180deg) translateZ(${d/2}px)`],
+    ["sx", d, h, `rotateY(90deg) translateZ(${w/2}px)`],
+    ["nx", d, h, `rotateY(-90deg) translateZ(${w/2}px)`],
+    ["ty", w, d, `rotateX(90deg) translateZ(${h/2}px)`],
+    ["ny", w, d, `rotateX(-90deg) translateZ(${h/2}px)`]
+  ];
+  return `<div class="bx" style="transform:translate3d(${x}px,${y}px,${z}px)${rot}">` +
+    F.map(f=>`<i class="${f[0]}" style="width:${f[1]}px;height:${f[2]}px;margin-left:${-f[1]/2}px;margin-top:${-f[2]/2}px;transform:${f[3]}"></i>`).join("") +
+    `</div>`;
+}
+function cy3(o){
+  o = o || {};
+  const x=o.x||0, y=o.y||0, z=o.z||0, r=o.r||12, h=o.h||40, seg=o.seg||10;
+  const wrap = o.axis==="x" ? " rotateZ(90deg)" : (o.axis==="z" ? " rotateX(90deg)" : "");
+  const tilt = (o.tx?` rotateX(${o.tx}deg)`:"") + (o.tz?` rotateZ(${o.tz}deg)`:"");
+  const tx = o.tex ? " tx-" + o.tex : "";
+  const w = 2*Math.PI*r/seg*1.08;
+  let s = `<div class="bx" style="transform:translate3d(${x}px,${y}px,${z}px)${wrap}${tilt}">`;
+  for(let i=0;i<seg;i++){
+    s += `<i class="sd${tx}" style="width:${w}px;height:${h}px;margin-left:${-w/2}px;margin-top:${-h/2}px;transform:rotateY(${360/seg*i}deg) translateZ(${r}px)"></i>`;
+  }
+  s += `<i class="cp${tx}" style="width:${2*r}px;height:${2*r}px;margin-left:${-r}px;margin-top:${-r}px;border-radius:50%;transform:rotateX(90deg) translateZ(${h/2}px)"></i>`;
+  s += `</div>`;
+  return s;
+}
+
+const M3D = {
+  dougong: {
+    title: "斗栱 · 三维观察",
+    sub: "柱头铺作：栌斗、华栱三跳、令栱、下昂与檐槫",
+    photo: ()=>({src:IMG("STJrb3BcvofoFYxNda6cUH8mnLe"), cap:"实景对照：崇明寺中佛殿檐下（北宋 971）。模型把一朵柱头铺作单独拎出来；实景里它是连续一排，斗、栱、昂挤在一起，看的时候先找柱头再往外数。"}),
+    hint: "深色方块是“斗”（垫块），浅色长条是“栱”（横置短木），斜穿出去的那根是“昂”。拖动到侧面，能看出跳头一层比一层往外伸——出跳越多，出檐越深。",
+    html: ()=>
+      cy3({y:104, r:16, h:126, seg:12}) +
+      b3({y:36, w:210, h:13, d:30}) +
+      b3({y:16, w:58, h:22, d:58}) +
+      b3({y:0, w:180, h:15, d:22}) +
+      b3({y:0, w:22, h:15, d:160}) +
+      b3({y:-18, w:220, h:15, d:22}) +
+      b3({y:-18, w:22, h:15, d:210}) +
+      b3({y:-36, w:260, h:15, d:22}) +
+      b3({y:-36, w:22, h:15, d:258}) +
+      b3({x:112, y:-46, w:20, h:14, d:20}) +
+      b3({x:-112, y:-46, w:20, h:14, d:20}) +
+      b3({y:-54, w:240, h:15, d:22}) +
+      b3({y:-58, z:44, w:20, h:15, d:210, rx:-20}) +
+      b3({y:-66, z:128, w:18, h:13, d:92, rx:-6}) +
+      cy3({y:-80, r:12, h:330, axis:"x"})
+  },
+  frame: {
+    title: "梁架 · 三维观察",
+    sub: "抬梁式一缝：断梁（两根方木对接）、顺串栿、瓜柱与檩",
+    photo: ()=>({src:IMG("Yw40b3Vsfo5JcBxIjb2caf7TnJ4"), cap:"实景对照：崇明寺殿内彻上明造。模型只做了一缝梁架；实景里是几缝并列、檩椽连成一片，所以模型能帮你看清“哪根压哪根”。"}),
+    hint: "看这根大梁：它不是整木，而是两根等长方木在中间对接，接缝下面垫一根“顺串栿”托住——这就是崇明寺中佛殿的断梁做法。左右拖动看梁架进深，上下拖动看层叠关系。",
+    html: ()=>
+      cy3({x:-120, z:82, y:58, r:13, h:104, seg:10}) +
+      cy3({x:120, z:82, y:58, r:13, h:104, seg:10}) +
+      cy3({x:-120, z:-82, y:58, r:13, h:104, seg:10}) +
+      cy3({x:120, z:-82, y:58, r:13, h:104, seg:10}) +
+      b3({y:4, z:86, w:280, h:14, d:18}) +
+      b3({y:4, z:-86, w:280, h:14, d:18}) +
+      cy3({y:-4, z:88, r:10, h:300, axis:"x"}) +
+      cy3({y:-4, z:-88, r:10, h:300, axis:"x"}) +
+      b3({y:-12, z:44, w:20, h:17, d:86}) +
+      b3({y:-12, z:-44, w:20, h:17, d:86}) +
+      b3({y:-28, z:0, w:24, h:13, d:184}) +
+      b3({y:-40, z:44, w:15, h:32, d:15}) +
+      b3({y:-40, z:-44, w:15, h:32, d:15}) +
+      b3({y:-60, w:20, h:15, d:104}) +
+      b3({y:-80, w:15, h:28, d:15}) +
+      cy3({y:-100, r:10, h:250, axis:"x"}) +
+      b3({y:-96, w:54, h:10, d:16})
+  },
+  roof: {
+    title: "屋顶 · 三维观察",
+    sub: "悬山两坡：正脊、前后坡、山墙外挑与脊饰",
+    photo: ()=>({src:IMG("NvK4bDmd3oHqXbxZss8cOW37noh"), cap:"实景对照：崇明寺中佛殿侧面（单檐歇山）。模型做的是悬山两坡；实景多了山面的三角形山花与四条垂脊，对比着看形制差别。"}),
+    hint: "悬山＝两坡顶，屋面一直伸到山墙外面，山墙完全被屋檐遮住；正脊压在最上，两端有吻兽。拖到侧面能看到两坡的坡度，拖到背面看到的是同一条脊的另一侧。",
+    html: ()=>
+      b3({y:62, w:322, h:10, d:206}) +
+      b3({x:0, y:6, z:51, w:346, h:12, d:152, rx:-45}) +
+      b3({x:0, y:6, z:-51, w:346, h:12, d:152, rx:45}) +
+      b3({y:-44, w:358, h:16, d:24}) +
+      b3({y:-34, w:300, h:8, d:34}) +
+      b3({y:-56, w:120, h:12, d:26}) +
+      b3({x:176, y:-52, w:26, h:30, d:22}) +
+      b3({x:-176, y:-52, w:26, h:30, d:22}) +
+      [150,-150].map(x=>`<div class="bx" style="transform:translate3d(${x}px,6px,0) rotateY(90deg)">`+
+        `<i style="width:206px;height:110px;margin-left:-103px;margin-top:-55px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#b58a58;border:none"></i>`+
+        `<i style="width:206px;height:110px;margin-left:-103px;margin-top:-55px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#a07a4b;border:none;transform:translateZ(-26px)"></i>`+
+      `</div>`).join("")
+  },
+  base: {
+    title: "台基与柱 · 三维观察",
+    sub: "台基、压阑石、踏道、覆盆柱础与侧脚",
+    photo: ()=>({src:IMG("J1l5biIlKoulZKxpaKAcrkWdnob"), cap:"实景对照：开化寺大雄宝殿台基与前檐。模型里放大了柱础与侧脚；实景中侧脚只有千分之几，肉眼要贴着柱子才看得出。"}),
+    hint: "台基定等级，压阑石压住边棱；前面三级踏道。柱子并非笔直：略向内倾叫“侧脚”，角柱比中柱略高叫“生起”，整座木构会越压越稳。绕到背面看柱础的覆盆形状。",
+    html: ()=>
+      b3({y:74, w:300, h:46, d:210}) +
+      b3({y:46, w:308, h:9, d:218}) +
+      b3({y:89, z:124, w:96, h:10, d:22}) +
+      b3({y:79, z:116, w:96, h:10, d:22}) +
+      b3({y:69, z:108, w:96, h:10, d:22}) +
+      [{x:-96,z:-52},{x:96,z:-52},{x:-96,z:52},{x:96,z:52}].map(p=>
+        b3({x:p.x, y:45, z:p.z, w:56, h:12, d:56}) +
+        cy3({x:p.x, y:24, z:p.z, r:21, h:10, seg:12}) +
+        cy3({x:p.x, y:-19, z:p.z, r:14, h:92, seg:12, tx:(p.z>0?1.6:-1.6)})
+      ).join("")
+  },
+  stele: {
+    title: "碑 · 三维观察",
+    sub: "碑首、碑额、碑身（碑阳）、碑阴、碑侧与碑座",
+    photo: ()=>({src:IMG("HYrNbwVEfoq6tbx2q8yc0i2Xntd"), cap:"实景对照：《泽州舍利山开化寺修功德记》碑原石（北宋 1110）。模型标出碑首、碑额、碑阳、碑阴；实景里碑阳字口清晰，可对照本页碑拓读文。"}),
+    hint: "绕一圈看：正面（碑阳）刻碑文，背面（碑阴）刻施主题名，两侧（碑侧）常刻捐资人。读碑顺序是先碑额定名，再碑文叙事，最后碑阴找人。",
+    html: ()=>
+      b3({y:104, w:156, h:32, d:92}) +
+      b3({y:88, w:134, h:12, d:76}) +
+      b3({y:22, w:106, h:126, d:28, tex:1}) +
+      b3({y:-54, w:106, h:32, d:28}) +
+      b3({y:-72, w:66, h:16, d:22}) +
+      b3({y:-86, w:30, h:12, d:16})
+  }
+};
+
+var _m3 = {rx:-16, ry:-30, k:1, spin:false, raf:0, el:null};
+
+function open3D(key, opts){
+  let m = M3D[key];
+  if(typeof m === "function") m = m(opts||{});
+  if(!m && typeof M3D_PLUS[key] === "function") m = M3D_PLUS[key](opts||{});
+  if(!m) return;
+  const ph = m.photo ? (typeof m.photo === "function" ? m.photo() : m.photo) : null;
+  close3D();
+  const box = document.createElement("div");
+  box.className = "m3d"; box.id = "m3d";
+  box.innerHTML = `
+    <div class="hd"><b>${m.title}</b><span>${m.sub}</span><button class="x" id="m3dX" aria-label="关闭">✕</button></div>
+    <div class="scene" id="sc3d"><div class="world" id="w3d">${m.html()}</div>${ph?`<img class="ph3mini" id="ph3mini" src="${ph.src}" alt="实景照片，点开放大">` : ""}${ph?`<div class="ph3" id="ph3box" hidden><button class="x" id="ph3x" aria-label="关闭实景">✕</button><img id="ph3img" src="${ph.src}" alt="${ph.cap}"><p class="cap" id="ph3cap">${ph.cap}</p></div>`:""}</div>
+    <div class="bar">
+      <button data-v="iso" class="on">斜视</button>
+      <button data-v="front">正视</button>
+      <button data-v="side">侧视</button>
+      <button data-v="top">俯视</button>
+      <button data-v="under">仰视</button>
+      <button id="z3out">−</button><span class="pct" id="z3pct">100%</span><button id="z3in">+</button>
+      <button id="spin3">自动旋转</button>
+      <button id="reset3">复位</button>
+      ${ph?'<button id="ph3btn">实景对照</button>':''}
+    </div>
+    <div class="hint">${m.hint}</div>`;
+  document.body.appendChild(box);
+  document.body.style.overflow = "hidden";
+  _m3.el = box;
+  _m3.rx = -16; _m3.ry = -30; _m3.k = (window.innerWidth < 640 ? 0.78 : 1); _m3.spin = false;
+  apply3D();
+
+  const scene = box.querySelector("#sc3d");
+  const pts = new Map();
+  let drag = null;
+  scene.addEventListener("pointerdown", e=>{
+    try{ scene.setPointerCapture(e.pointerId); }catch(_){}
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    scene.classList.add("drag");
+    stopSpin3D();
+    if(pts.size === 1) drag = {mode:"rot", x:e.clientX, y:e.clientY, rx:_m3.rx, ry:_m3.ry};
+    else if(pts.size === 2){
+      const a=[...pts.values()];
+      drag = {mode:"pinch", d:Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y), k:_m3.k};
+    }
+  });
+  scene.addEventListener("pointermove", e=>{
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const a=[...pts.values()];
+    if(pts.size === 1 && drag && drag.mode === "rot"){
+      _m3.ry = drag.ry + (e.clientX - drag.x) * 0.55;
+      _m3.rx = Math.max(-88, Math.min(88, drag.rx - (e.clientY - drag.y) * 0.45));
+      apply3D();
+    } else if(pts.size === 2 && drag && drag.mode === "pinch"){
+      const d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if(drag.d > 8){ _m3.k = Math.max(0.45, Math.min(2.6, drag.k * d / drag.d)); apply3D(); }
+    }
+  });
+  const end = e=>{
+    pts.delete(e.pointerId);
+    if(!pts.size){ scene.classList.remove("drag"); drag = null; }
+    else { const a=[...pts.values()]; drag = {mode:"rot", x:a[0].x, y:a[0].y, rx:_m3.rx, ry:_m3.ry}; }
+  };
+  scene.addEventListener("pointerup", end);
+  scene.addEventListener("pointercancel", end);
+  scene.addEventListener("wheel", e=>{
+    e.preventDefault();
+    _m3.k = Math.max(0.45, Math.min(2.6, _m3.k * (e.deltaY > 0 ? 0.9 : 1.1)));
+    apply3D();
+  }, {passive:false});
+
+  box.querySelectorAll(".bar [data-v]").forEach(b=>{
+    b.onclick = ()=>{
+      const v = b.dataset.v;
+      box.querySelectorAll(".bar [data-v]").forEach(o=>o.classList.remove("on"));
+      b.classList.add("on");
+      stopSpin3D();
+      if(v === "iso"){ _m3.rx=-16; _m3.ry=-30; }
+      if(v === "front"){ _m3.rx=0; _m3.ry=0; }
+      if(v === "side"){ _m3.rx=0; _m3.ry=-90; }
+      if(v === "top"){ _m3.rx=-82; _m3.ry=0; }
+      if(v === "under"){ _m3.rx=46; _m3.ry=0; }
+      _m3.k = (window.innerWidth < 640 ? 0.78 : 1);
+      apply3D();
+    };
+  });
+  box.querySelector("#z3in").onclick = ()=>{ _m3.k = Math.min(2.6, _m3.k*1.25); apply3D(); };
+  box.querySelector("#z3out").onclick = ()=>{ _m3.k = Math.max(0.45, _m3.k/1.25); apply3D(); };
+  box.querySelector("#reset3").onclick = ()=>{ stopSpin3D(); _m3.rx=-16; _m3.ry=-30; _m3.k=(window.innerWidth<640?0.78:1); apply3D(); };
+  box.querySelector("#spin3").onclick = e=>{
+    if(_m3.spin){ stopSpin3D(); }
+    else {
+      _m3.spin = true; e.currentTarget.classList.add("on");
+      const tick = ()=>{ if(!_m3.spin) return; _m3.ry += 0.5; apply3D(); _m3.raf = requestAnimationFrame(tick); };
+      _m3.raf = requestAnimationFrame(tick);
+    }
+  };
+  if(ph){
+    const btn = box.querySelector("#ph3btn"), pbox = box.querySelector("#ph3box");
+    const mini = box.querySelector("#ph3mini");
+    const openPh = ()=>{ stopSpin3D(); pbox.removeAttribute("hidden"); btn.classList.add("on"); if(mini) mini.setAttribute("hidden",""); };
+    const closePh = ()=>{ pbox.setAttribute("hidden",""); btn.classList.remove("on"); if(mini) mini.removeAttribute("hidden"); };
+    btn.onclick = ()=>{ if(pbox.hasAttribute("hidden")) openPh(); else closePh(); };
+    if(mini){
+      mini.addEventListener("pointerdown", e=>e.stopPropagation());
+      mini.onclick = openPh;
+    }
+    pbox.addEventListener("pointerdown", e=>e.stopPropagation());
+    box.querySelector("#ph3x").onclick = closePh;
+    pbox.addEventListener("click", e=>{ if(e.target === pbox) closePh(); });
+  }
+  box.querySelector("#m3dX").onclick = close3D;
+  box.addEventListener("click", e=>{ if(e.target === box) close3D(); });
+  document.addEventListener("keydown", esc3D);
+}
+function esc3D(e){ if(e.key === "Escape") close3D(); }
+function apply3D(){
+  const w = document.getElementById("w3d");
+  if(!w) return;
+  w.style.transform = `scale(${_m3.k}) rotateX(${_m3.rx}deg) rotateY(${_m3.ry}deg)`;
+  const p = document.getElementById("z3pct");
+  if(p) p.textContent = Math.round(_m3.k*100) + "%";
+}
+function stopSpin3D(){
+  _m3.spin = false;
+  if(_m3.raf) cancelAnimationFrame(_m3.raf);
+  _m3.raf = 0;
+  const b = _m3.el && _m3.el.querySelector("#spin3");
+  if(b) b.classList.remove("on");
+}
+function close3D(){
+  stopSpin3D();
+  document.removeEventListener("keydown", esc3D);
+  const el = document.getElementById("m3d");
+  if(el) el.remove();
+  document.body.style.overflow = "";
+}
+
+/* 给知识页前四章的首幅图解 + 碑刻章挂上三维按钮 */
+function bindKnow3D(){
+  const map = {k1:"dougong", k2:"frame", k3:"roof", k4:"base", k6:"stele"};
+  Object.keys(map).forEach(id=>{
+    const chap = document.getElementById(id);
+    if(!chap) return;
+    const fig = chap.querySelector("figure.kfig");
+    if(!fig || fig.querySelector(".btn3d")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "btn3dwrap";
+    const b = document.createElement("button");
+    b.className = "btn3d";
+    b.type = "button";
+    b.dataset.m3d = map[id];
+    b.textContent = "三维观察 · 旋转 + 实景对照";
+    wrap.appendChild(b);
+    fig.insertBefore(wrap, fig.firstChild);
+  });
+}
+
+/* ================= 古建图谱 · 站点三维结构 ================= */
+function dougongModel(o){
+  o = o || {};
+  const tiao = o.tiao || 3;
+  let s = cy3({y:104, r:16, h:126, seg:12}) +
+          b3({y:36, w:210, h:13, d:30}) +
+          b3({y:16, w:58, h:22, d:58});
+  for(let i=0;i<tiao;i++){
+    const y = -i*18, w = 180+26*i, d = 160+52*i;
+    s += b3({y:y, w:w, h:15, d:22});
+    s += b3({y:y, w:22, h:15, d:d});
+    s += b3({x:w/2-9, y:y-10, w:18, h:13, d:18});
+    s += b3({x:-(w/2-9), y:y-10, w:18, h:13, d:18});
+  }
+  const top = -(tiao-1)*18;
+  s += b3({y:top-18, w:236+22*tiao, h:15, d:22});
+  s += b3({y:top-26, z:44, w:20, h:15, d:214, rx:-20});
+  s += b3({y:top-34, z:132, w:18, h:13, d:96, rx:-6});
+  s += cy3({y:top-48, r:12, h:340, axis:"x"});
+  return s;
+}
+
+function hallModel(o){
+  o = o || {};
+  const N = o.bays || 3;                 // 面阔间数（柱列 = N+1）
+  const span = 130;                      // 每间宽
+  const W = N*span, HW = W/2;
+  const D = 190, HD = D/2;               // 进深
+  let s = "";
+  s += b3({y:96, w:W+56, h:42, d:D+40});
+  s += b3({y:73, w:W+64, h:9, d:D+48});
+  // 台明前踏道
+  s += b3({y:92, z:HD+30, w:96, h:10, d:22});
+  s += b3({y:82, z:HD+16, w:96, h:10, d:22});
+  // 柱
+  for(let i=0;i<=N;i++){
+    const x = -HW + i*span;
+    s += cy3({x:x, y:12, z:HD-8, r:12, h:112, seg:10, tx:1.4});
+    s += cy3({x:x, y:12, z:-HD+8, r:12, h:112, seg:10, tx:-1.4});
+  }
+  // 阑额、普拍枋（前后）
+  s += b3({y:-44, z:HD-8, w:W+30, h:13, d:16});
+  s += b3({y:-44, z:-HD+8, w:W+30, h:13, d:16});
+  s += b3({y:-55, z:HD-8, w:W+34, h:9, d:20});
+  s += b3({y:-55, z:-HD+8, w:W+34, h:9, d:20});
+  // 柱头斗栱（简化：斗+两层栱+横栱）
+  const tiao = o.tiao || 3;
+  for(let i=0;i<=N;i++){
+    const x = -HW + i*span;
+    [HD-8, -HD+8].forEach(z=>{
+      s += b3({x:x, y:-64, z:z, w:34, h:12, d:34});
+      for(let t=0;t<tiao;t++){
+        const y = -72 - t*12, d = 70 + t*34;
+        s += b3({x:x, y:y, z:z, w:34+14*t, h:11, d:16});
+        s += b3({x:x, y:y, z:z, w:16, h:11, d:d});
+      }
+      s += b3({x:x, y:-72-(tiao-1)*12-10, z:z, w:60+10*tiao, h:11, d:16});
+    });
+  }
+  // 檐檩 / 金檩
+  s += cy3({y:-72-(tiao-1)*12-20, z:HD+4, r:10, h:W+70, axis:"x"});
+  s += cy3({y:-72-(tiao-1)*12-20, z:-HD-4, r:10, h:W+70, axis:"x"});
+  // 屋顶（悬山两坡）
+  const eaveY = -72-(tiao-1)*12-30, ridgeY = -190;
+  const zE = HD + 26, zR = 0;
+  const dz = zE - zR, dy = eaveY - ridgeY;
+  const slope = Math.hypot(dz, dy), ang = Math.atan2(dy, dz) * 180/Math.PI;
+  const cw = W + 96;
+  s += b3({y:eaveY, w:cw, h:9, d:2*zE});
+  s += b3({x:0, y:(eaveY+ridgeY)/2, z:dz/2, w:cw, h:12, d:slope, rx:-ang});
+  s += b3({x:0, y:(eaveY+ridgeY)/2, z:-dz/2, w:cw, h:12, d:slope, rx:ang});
+  s += b3({y:ridgeY-2, w:cw+12, h:16, d:22});
+  s += b3({y:ridgeY+8, w:cw-40, h:9, d:30});
+  s += b3({x:cw/2-6, y:ridgeY-8, w:24, h:28, d:20});
+  s += b3({x:-cw/2+6, y:ridgeY-8, w:24, h:28, d:20});
+  // 山花（两端三角）
+  const triH = eaveY - ridgeY, triW = 2*zE;
+  s += [cw/2-34, -cw/2+34].map(x=>
+    `<div class="bx" style="transform:translate3d(${x}px,${(eaveY+ridgeY)/2}px,0) rotateY(90deg)">`+
+    `<i style="width:${triW}px;height:${triH}px;margin-left:${-triW/2}px;margin-top:${-triH/2}px;clip-path:polygon(50% 0,100% 100%,0 100%);background:#b58a58;border:none"></i></div>`).join("");
+  return s;
+}
+
+function zaojingModel(o){
+  o = o || {};
+  const layers = o.layers || 6;
+  let s = "";
+  // 方井外框
+  s += b3({y:60, w:300, h:12, d:300});
+  for(let i=0;i<layers;i++){
+    const r = 128 - i*15, bandW = 16, y = -i*24;
+    const side = 2*r*Math.tan(Math.PI/8);
+    for(let j=0;j<8;j++){
+      const a = 45*j + 22.5;
+      s += `<div class="bx" style="transform:translate3d(0,${y}px,0) rotateY(${a}deg)">`+
+           `<i style="width:${side}px;height:${bandW}px;margin-left:${-side/2}px;margin-top:${-bandW/2}px;`+
+           `transform:rotateX(90deg) translateZ(${-r}px);background:${i%2?"#c9a475":"#b98d5c"}"></i></div>`;
+    }
+  }
+  // 中心垂柱与明镜
+  const topY = -(layers-1)*24;
+  s += b3({y:topY-18, w:46, h:26, d:46});
+  s += `<div class="bx" style="transform:translate3d(0,${topY-40}px,0)">`+
+       `<i style="width:64px;height:64px;margin-left:-32px;margin-top:-32px;border-radius:50%;`+
+       `transform:rotateX(90deg) translateZ(0);background:#d9bd92;border:2px solid #a8823f"></i></div>`;
+  return s;
+}
+
+function xitaiModel(o){
+  let s = "";
+  s += b3({y:92, w:250, h:44, d:190});
+  s += b3({y:70, w:258, h:9, d:198});
+  s += b3({y:88, z:110, w:88, h:10, d:20});
+  [[-100,78],[100,78],[-100,-78],[100,-78]].forEach(p=>{
+    s += cy3({x:p[0], y:14, z:p[1], r:11, h:112, seg:10, tx:1.2});
+  });
+  s += b3({y:-46, z:78, w:222, h:13, d:16});
+  s += b3({y:-46, z:-78, w:222, h:13, d:16});
+  s += b3({y:10, z:-80, w:210, h:100, d:8});          // 后墙
+  // 斗栱（简）
+  [[-100,78],[100,78],[-100,-78],[100,-78]].forEach(p=>{
+    s += b3({x:p[0], y:-58, z:p[1], w:30, h:12, d:30});
+    s += b3({x:p[0], y:-70, z:p[1], w:58, h:11, d:16});
+    s += b3({x:p[0], y:-70, z:p[1], w:16, h:11, d:74});
+    s += b3({x:p[0], y:-82, z:p[1], w:74, h:11, d:16});
+  });
+  s += cy3({y:-96, z:82, r:10, h:250, axis:"x"});
+  s += cy3({y:-96, z:-82, r:10, h:250, axis:"x"});
+  s += b3({y:-102, w:270, h:9, d:200});
+  s += b3({x:0, y:-150, z:50, w:280, h:11, d:118, rx:-38});
+  s += b3({x:0, y:-150, z:-50, w:280, h:11, d:118, rx:38});
+  s += b3({y:-186, w:292, h:14, d:20});
+  [[130,-78]].forEach(p=>{});
+  s += b3({x:138, y:-190, w:22, h:26, d:18});
+  s += b3({x:-138, y:-190, w:22, h:26, d:18});
+  return s;
+}
+
+function minsuModel(o){
+  let s = "";
+  s += b3({y:86, w:250, h:22, d:170});
+  s += b3({y:72, w:256, h:8, d:176});
+  // 素覆盆柱础 + 柱
+  [-96, 0, 96].forEach(x=>{
+    s += b3({x:x, y:58, z:70, w:32, h:8, d:32});
+    s += cy3({x:x, y:50, z:70, r:13, h:7, seg:10});
+    s += cy3({x:x, y:2, z:70, r:10, h:92, seg:10});
+  });
+  // 山墙与后墙
+  s += b3({x:-116, y:10, z:0, w:8, h:110, d:160});
+  s += b3({x:116, y:10, z:0, w:8, h:110, d:160});
+  s += b3({y:10, z:-78, w:236, h:110, d:8});
+  // 正立面：板门与窗
+  s += b3({y:14, z:74, w:44, h:84, d:6});
+  s += b3({x:52, y:26, z:74, w:40, h:56, d:6});
+  s += b3({x:-52, y:26, z:74, w:40, h:56, d:6});
+  // 悬山屋顶（出挑到山墙外）
+  s += b3({y:-52, w:296, h:10, d:196});
+  s += b3({x:0, y:-104, z:46, w:300, h:11, d:118, rx:-34});
+  s += b3({x:0, y:-104, z:-46, w:300, h:11, d:118, rx:34});
+  s += b3({y:-140, w:308, h:14, d:20});
+  return s;
+}
+
+const HALLPH = {"chongming": ["SO0bbFTLwona6fxErKJccrAbnmh", "崇明寺中佛殿正面（北宋 971）"], "kaihua": ["J1l5biIlKoulZKxpaKAcrkWdnob", "开化寺大雄宝殿（北宋 1073）"], "guzhongmiao": ["ShimbC4kwo6ORYx7rL2chLhvnzd", "古中庙太子殿（元）"], "dinglin": ["CYdebPL0BohPBkxfHS9cpKB4n7c", "定林寺山门与雷音殿（元）"], "xilimen": ["MVzQbWnixob5mPxtO1EcjZS1nIg", "西李门二仙庙正殿（金）"], "erlang": ["QGN5br7RloXGxsxjGk9cVEKBnic", "二郎庙戏台（金 1183）"], "youxian": ["PC8ebhhQooVXkPx2xVWcOkTvn5b", "游仙寺正殿（宋）"], "jishi": ["POYGbY1mvoqBrFxBduEcHgjsn3g", "姬氏民居正房（元 1294）"], "zisheng": ["TWfjbgFTGob0yBxZz7scs1vlnfe", "资圣寺毗卢殿（金）"], "tiefo": ["BpzVbQN9OoUI6dxaWEkcypVfntc", "铁佛寺正殿（明）"]};
+const M3D_PLUS = {
+  dougongN: (o)=>({
+    photo: ()=>({src:IMG("STJrb3BcvofoFYxNda6cUH8mnLe"), cap:"实景对照：崇明寺中佛殿檐下（北宋 971）。模型把一朵铺作的层层出跳拆开给你看；实景里它连成一排，先认柱头，再往外数跳数。"}),
+    title: "斗栱 · " + (o.tiao>=4 ? "七铺作（出四跳）" : o.tiao===3 ? "五铺作（出三跳）" : "三铺作（出两跳）"),
+    sub: o.site ? o.site + " · 柱头铺作示意" : "柱头铺作示意",
+    hint: o.hint || "深色方块是斗，浅色长条是栱。数一数从栌斗往上叠了几层横栱：三铺作出两跳、五铺作出三跳、七铺作出四跳——出跳越多，屋檐挑得越远，等级越高。",
+    html: ()=>dougongModel(o)
+  }),
+  hall: (o)=>({
+    photo: ()=>{ const it = HALLPH[o.pid]; return it
+      ? {src:IMG(it[0]), cap:"实景对照：" + it[1] + "。台基、柱网、柱头斗栱、檩与两坡屋顶，在实景里是连成一整套的；模型把这一套拉开，方便看受力顺序。"}
+      : {src:IMG("PC8ebhhQooVXkPx2xVWcOkTvn5b"), cap:"实景对照（示例）：游仙寺正殿（宋）。台基、柱网、柱头斗栱、檩与两坡屋顶，在实景里连成一整套；模型把这一套拉开，方便看受力顺序。"}; },
+    title: "整殿 · 三维观察",
+    sub: (o.site? o.site + " · " : "") + (o.bays||3) + " 开间抬梁式木构示意",
+    hint: o.hint || "台基→柱网→阑额→柱头斗栱→檐檩→两坡屋顶，一座殿的受力顺序就在这条链上。拖动绕一圈，从侧面看屋顶两端挑出山墙（悬山），从下面看柱头斗栱怎么把屋檐托出去。",
+    html: ()=>hallModel(o)
+  }),
+  zaojing: (o)=>({
+    title: "藻井 · 三维观察",
+    sub: (o.site? o.site + " · " : "") + "八角斗八藻井，层层收分",
+    hint: o.hint || "从下往上看，八角一层层向中心收分，最后一层托起中心的明镜（或垂莲柱），把屋顶的重量一路传到梁架。改看俯视，就是一朵八瓣的“花”。",
+    html: ()=>zaojingModel(o)
+  }),
+  xitai: (o)=>({
+    photo: ()=>({src:IMG("QGN5br7RloXGxsxjGk9cVEKBnic"), cap:"实景对照：二郎庙戏台（金 1183）。台基高、三面敞开、背面砌墙，台口正对献殿——模型照这个格局搭的。"}),
+    title: "戏台 · 三维观察",
+    sub: (o.site? o.site + " · " : "") + "台基、四柱、后墙与两坡顶",
+    hint: o.hint || "戏台是“一面观”的建筑：三面敞开、背面砌墙，声音向台下反射。绕到背面能看到后墙，转到侧面能看出台口进深。",
+    html: ()=>xitaiModel(o)
+  }),
+  minsu: (o)=>({
+    photo: ()=>({src:IMG("POYGbY1mvoqBrFxBduEcHgjsn3g"), cap:"实景对照：姬氏民居正房（元 1294）。低台明、素覆盆柱础、三间、悬山顶，和庙宇比一眼看出等级差别。"}),
+    title: "民居 · 三维观察",
+    sub: (o.site? o.site + " · " : "") + "低台基、三间、素覆盆础与悬山顶",
+    hint: o.hint || "民居不用大斗栱、不起高台基：低台明、素覆盆柱础、三间正房、悬山顶出挑遮雨。和庙宇对照着看，等级差别一眼就出来。",
+    html: ()=>minsuModel(o)
+  })
+};
+
+/* 各站点挂哪几个三维模型 */
+function site3dList(s){
+  const K = s.id;
+  const L = [];
+  if(K === "chongming"){
+    L.push({k:"hall", o:{site:s.name, pid:s.id, bays:3, tiao:4}, t:"整殿 · 北宋 971 年", d:"三开间小殿，却用了七铺作斗栱——等级远超它的体量。"});
+    L.push({k:"dougongN", o:{site:s.name, pid:s.id, tiao:4, hint:"七铺作＝从栌斗往上叠四层横栱、出四跳。崇明寺中佛殿用的就是这一档，比《营造法式》成书早一百多年。"}, t:"七铺作斗栱", d:"数一数：四跳逐层向外，屋檐因此挑得很深。"});
+    L.push({k:"frame", o:{site:s.name, pid:s.id, hint:"看这根大梁：两根等长方木在中间对接，接缝下垫顺串栿承托，两端架在前后檐斗栱后尾上——宋代“小材大用”的断梁孤例。"}, t:"断梁梁架", d:"两根方木对接成一根大梁，撑了上千年。"});
+  } else if(K === "kaihua"){
+    L.push({k:"hall", o:{site:s.name, pid:s.id, bays:3, tiao:3}, t:"大雄宝殿 · 北宋 1073 年", d:"三开间、六架椽，宋代厅堂式梁架。"});
+    L.push({k:"frame", o:{site:s.name, pid:s.id, t:"宋式梁架", hint:"彻上明造，梁架全部露明：四椽栿、乳栿、劄牵逐层叠起，驼峰与斗栱把力一路传下去。"}});
+  } else if(K === "guzhongmiao"){
+    L.push({k:"zaojing", o:{site:s.name, pid:s.id, layers:6, hint:"太子殿（无梁殿）的元代八角藻井：不用一根大梁，靠柱枋与斗栱层层收分直接托住屋顶，中心嵌垂莲柱。"}, t:"八角藻井 · 元", d:"不用大梁，全靠斗栱层层收分托顶。"});
+    L.push({k:"hall", o:{site:s.name, pid:s.id, bays:3, tiao:2}, t:"太子殿", d:"面阔三间的小殿，屋顶就在藻井之上。"});
+  } else if(K === "dinglin"){
+    L.push({k:"zaojing", o:{site:s.name, pid:s.id, layers:7, hint:"观音阁的元代莲花藻井：八组斗栱如莲瓣绽放，通体榫卯、不施一钉，中心嵌金代琉璃莲心。"}, t:"莲花藻井 · 元", d:"八组斗栱作莲瓣，通体不用钉。"});
+    L.push({k:"hall", o:{site:s.name, pid:s.id, bays:3, tiao:3}, t:"雷音殿", d:"元代殿宇，与观音阁同院。"});
+  } else if(K === "erlang"){
+    L.push({k:"xitai", o:{site:s.name, pid:s.id, hint:"中国现存纪年最早的戏台之一（金大定二十三年，1183）：台基高、三面敞开、背面砌墙，台口正对献殿。"}, t:"戏台 · 金 1183 年", d:"一面观：三面敞开，背面砌墙聚音。"});
+  } else if(K === "jishi"){
+    L.push({k:"minsu", o:{site:s.name, pid:s.id, hint:"元代民居的典型：低台明、素面覆盆砂石柱础、三间正房、悬山顶。没有斗栱，讲究的是比例与用料。"}, t:"民居 · 元 1294 年", d:"低台基、素覆盆础、悬山顶。"});
+  } else if(s.type && /古建筑|寺|庙|观|宫|殿|楼|阁|祠|戏台|民居|塔/.test(s.type + (s.name||""))){
+    L.push({k:"hall", o:{site:s.name, pid:s.id, bays:3, tiao:(s.eraTag==="元"||s.eraTag==="金")?2:3}, t:"整殿 · 结构示意", d:"台基、柱网、斗栱、屋顶的关系。"});
+  }
+  return L;
+}
+
+function struct3D(s){
+  const list = site3dList(s);
+  if(!list.length) return "";
+  return `<div class="panel">
+    <h2><span class="dot"></span>三维结构<small>示意模型 · 可各角度旋转</small></h2>
+    <div class="cols3">
+      ${list.map(it=>`
+        <div class="c3">
+          <b>${esc(it.t)}</b>
+          <span>${esc(it.d||"")}</span>
+          <button class="btn3d" type="button" data-m3d="${it.k}" data-m3d-opts='${JSON.stringify(it.o||{}).replace(/'/g,"&#39;")}'>三维观察 · 旋转 + 实景对照</button>
+        </div>`).join("")}
+    </div>
+    <p class="note">模型按文献著录的形制特征（开间、铺作数、梁架层数、屋顶形制）搭的示意件，用于理解结构关系，不是测绘模型；实际尺寸与细部以现场和文物部门档案为准。</p>
+  </div>`;
+}
+
+/* 统一用事件委托，避免重复绑定 */
+document.addEventListener("click", function(e){
+  const b = e.target.closest && e.target.closest("[data-m3d]");
+  if(!b) return;
+  e.preventDefault();
+  let o = {};
+  try { o = JSON.parse(b.dataset.m3dOpts || "{}"); } catch(_){}
+  open3D(b.dataset.m3d, o);
+});
+
+</script>
+
 
 <header class="topbar">
   <div class="wrap topbar-in">
     <a class="brand" href="#/">
       <span class="seal">高</span>
-      <span>高平古建一点通<small>国保22 · 省保22 · 市保37 · 不可移动文物1574</small></span>
+      <span>高平古建一点通<small>国保22 · 省保22 · 市保135 · 登记1574</small></span>
     </a>
     <nav class="mainnav">
       <a href="#/" data-nav="home">古建图谱</a>
@@ -437,7 +1103,7 @@ footer b{color:var(--ink-2)}
 
 <footer>
   <div class="wrap">
-    <b>资料说明：</b>古建名录、年代与位置依据高平市人民政府网站“高平国保系列”公开资料及文博公开报道整理；抖音视频为平台公开内容，版权归原作者所有，仅作现场参考。<br>
+    <b>资料说明：</b>古建名录、年代与位置依据高平市人民政府网站“高平国保系列”公开资料、《高平市人民政府办公室关于公布高平市第一批 33 处市级重点文物保护单位及保护范围和建设控制地带的通知》（高政办发〔2020〕45 号）、晋城市第三批市级文物保护单位名录及文博公开报道整理；数目以山西省文物局 2026 年答复口径为准。抖音视频为平台公开内容，版权归原作者所有，仅作现场参考。<br>
     <b>使用提示：</b>本页地址、年代、开放情况供访古参考，最终以文物部门与当地文管员现场告知为准；殿内壁画、彩塑请勿使用闪光灯、勿触摸。
   </div>
 </footer>
@@ -445,6 +1111,10 @@ footer b{color:var(--ink-2)}
 <script>
 /* ================= 数据 ================= */
 const IMG = u => "https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/" + u;
+/* ===== 语音讲解与实景图集数据 ===== */
+const AU = {"chongming":"EjDjbvLE8oNQnsxnkqzcaOfanQc","dazhou":"PT3hbOumcomKZYxFC2scsvwunBh","dinglin":"BWaubbuDPodkVcx0iCMcILY9nad","dongfeng":"NcuZbJooFoxITaxaFPWcWco9nmf","erlang":"YHaMboVcxoI1pOxkVNncVEJ5nvf","guzhongmiao":"AlXpbSvLZoiEs1xRg8ucvL8UnBd","jiannan":"Ehm4bu1sAoxi4mxjT7acxflnn6g","jiaxiang":"Zz1jbVLwHozldDxW2KmcmaZPnpf","jishi":"L5YMbvZLgoqFcdx2cCPcleJGnFK","kaihua":"A0etb24qnomEBVx2xS9csGQ4ntc","lianghu":"XcgEbMgHMo0JERxUbxkcqKnPnYg","nanzhuang":"YgVBbMEexoyLMOxt6BkcZQ5lnEg","qinghua":"N2CYb5PpvoUQftxK1FncoObpncg","qingmeng":"Zu7ybsKycojnucxjWIMc2xQ3nKd","sanwang":"MB3obbcpQoQ7ZYx2aomc26t3nSn","shimo":"LIWUboj2do9BqBxp1dRcq5JVnnb","tiefo":"GuKZb89mto3gRTxzns1caBlrnzg","xianweng":"QDO2bIMOWoqGEzxTe5fcpmkNn1a","xilimen":"S0SobKgAnoi5m3xz5paczBVfnje","yangtou":"WHiGbpnScoRjJuxahg7cPSeMnif","youxian":"P3idbqBfRoJwrCxgNtjcswxUnEK","zhongping":"XDjWbFymko5vofxJgFBceKhtnuc","changping":"YaStbOm7VoShvcxCviYcgTGon0e","fudi":"DztZbrIsho6SmAxxq4Jc8xU1nhc","gaomiao":"H9yLbUATaoYpEcxh6jLcRELEn5f","guzhai":"IVtQbQE9JoGbXaxsAqvcfwNsnQn","hexisanzong":"SLWYbshSLodDQFxEIoyc9tWKngc","hexiyuhuang":"XV0Hb5t1UoJZXIxTK87c0dSHnYc","jianbei":"XyPhbluAPonYYjxO7OycjeXYnoe","jiaohe":"KoX6b0Lz5os8zoxIeXhc5SgrnRq","jinfeng":"MTnvblLwhoU2jix9FU2crO9ynIe","lianghugroup":"RGhXbd9VyoIRkjxok4fc6VO9nQg","mixi":"HCv6bkqn4or43sxRD44cH0bjnRf","nanyang":"VHDgbJ8EjovYWkxWzrQcb4iCn1c","nanzhao":"AaobbvdiXoC0o4xiCzMcZ4tvnnh","qianfo":"SJ19brRyKotnU0xOZgOcaU33njr","qinzhuang":"Trh6b1QAcocLhcxQpANctH24nWb","ruiyun":"Pwf4bqXPeofiNHxLcZgcHMoxnAJ","shuangquan":"Njekb4cpbozLcExoDVacKvOHnLb","tuanxi":"V6pdbVMh6onzihxRJRrcYI7gnkd","wangjiang":"KM53bEfs8ocfi8xzHIYcdFZlnaf","xingcun":"BPtOb3tmuoyFwzxrizWcNbsEnzg","xiyaotou":"KcEMbcmHUoFM3wxgjE6chBLqn0d","zisheng":"KQwXbCgiioN1mIxkaTFcgkOGnYd"};
+const GAL = {"tiefo":[{"t":"RMUNbh6J0oCHIkxXOQjc9mRfnw3","c":""},{"t":"Yo7rbkvIUoeHvUx726IcYdz7nVg","c":""},{"t":"BpzVbQN9OoUI6dxaWEkcypVfntc","c":""},{"t":"Z7lTbMUUyodkXmxodricvkpinFf","c":"正殿全景"},{"t":"QdATbODWSoOJ93x5d93cprVsn8g","c":"正殿内部全貌"},{"t":"TO7jbczrHoq6XCxsu5XcLk7En4d","c":"通檐七架梁用三柱"}],"qinghua":[{"t":"PAwLbaUz4oeGoSxL0mucID94nCh","c":""},{"t":"V5aDbDyqOoCCcJxCmZ2ccBOPnHg","c":""},{"t":"X23Eb7Uyqo05qMxpMhscBFNpnKs","c":""},{"t":"O9Mgb3mhCoYwsrx8ZTPctJ6BnWb","c":""},{"t":"EmQKb1sY4oDR04xLOXZcOtHxnXd","c":""}],"nanzhuang":[{"t":"U4XwbNnP7oFiCNxWq88cleRLnDg","c":""},{"t":"PPsMbhkDaom9eUxXm9OcFYiKn9d","c":""},{"t":"SgGkbJa0ooKKRaxPOPRccx9znEf","c":""},{"t":"ZUWMbh4W7oYeJVxlsOaczmKun3g","c":""},{"t":"EdeVbLs3ooTpZIx4DrPclT9RnAi","c":""},{"t":"HvbGbKAfHoctFuxp4JkcGkrUnOe","c":""}],"lianghu":[{"t":"TxQcbHI60oDzpKx79KNcD2zCnQb","c":""},{"t":"PfWubOSEho4P5wxluwhc7qaRngb","c":""},{"t":"KCzyb4v0EotouMx0IdocG9kInBd","c":""},{"t":"YbAHbTrHkobstAxvnYFcFuBknSd","c":""},{"t":"RVerbJPhSoicSqxFGYJcY3ojnjb","c":""},{"t":"BS9QbI3xsoJLB9xR8EGcwMrDnIc","c":""}],"shimo":[{"t":"O0zWb0ouYoZvAbxl7qCcE95encc","c":""},{"t":"Ru3eboqXcoGFJax3j85cfUr6nmc","c":""},{"t":"IkWUbHMatohenGxlsT6cqmqJnkd","c":""},{"t":"WDlJb0NeKoWbr2xOFv8cBRDqnY4","c":""},{"t":"QXgtbUe8uoWirUxJMr1cyF0Znjh","c":""}],"jiannan":[{"t":"ZLulbmCAjo8dqhxtoPWcpEWOngv","c":""},{"t":"IBIYbcgfjojNcJxGL21cTZHenBd","c":""},{"t":"Xhi1bVVA2oUBFPxu5wwclQDunZg","c":""},{"t":"XEznbYv89oMd3rxCOxEcZhzdnkf","c":""},{"t":"G25cbw9JvoxTlOxmg2kcY5KRnNg","c":""},{"t":"Ukwgbluxeo0mlVxG8Zjcab69n1n","c":""}],"xianweng":[{"t":"Q46EbACbLoyaVLxdxmucYFBYnbc","c":""},{"t":"LP3gbvy5So3sHkxAshDceSaYnYf","c":""},{"t":"L8lgbXxO2o95jJx0a2ycWx1inmc","c":""},{"t":"ZfMGbq64ToDOL0xA2A2crhgRnkg","c":""},{"t":"WufhbJp5moQNELxWVgOcBbeinie","c":""},{"t":"P3f2bqwMyoFFLsxkXLpclnG6nWd","c":""}],"dongfeng":[{"t":"LFkxbeGoRodqbGxsUEqcXR40nxm","c":""},{"t":"KW5IbzoYZoOTyyxwgfEc1Biontf","c":""},{"t":"ZVu8bmE0DoL7uoxYrt1chXI0nRf","c":""},{"t":"TSYyb8h0joOHFjxGSl6c9hNeneh","c":""},{"t":"L0rzbLxz2oYzd9xqb4icnkcFnqb","c":""},{"t":"M6OebroGPoaKlsx0kzYcdIlxn8b","c":""}],"dazhou":[{"t":"XvEnbOKe4oDz6DxDTG5cURH5nrg","c":""},{"t":"NoVlbMdXkopuyRxCGdscLhEFnhb","c":""},{"t":"Tol3b0P0dojKfMxlUD2cQKgvn0c","c":""},{"t":"DVprb6YiJow531xlNQucm7N8nqf","c":""},{"t":"G1gfbVCq2o7YwhxnBOac5s62nvy","c":""},{"t":"A0qEbB2vioIMmYxliQycFIsHnlb","c":""}],"jiaxiang":[{"t":"EuhEbcfeQoNk0oxcS5EcZYsence","c":""},{"t":"S0chbT7NioX7nCxs26pcdQZ1nfh","c":""},{"t":"XWJabRdbIo9ouTx1Vc4cmBWenld","c":""},{"t":"LG9JbnjpVoIFr7xSxnFcphsNn9b","c":""},{"t":"JlKZb70w8oCtvqxMzFvcH3vYnid","c":""},{"t":"LgwybReEYo9V4bxdCMsc4MRUnqf","c":""}],"sanwang":[{"t":"CNrzbY75uosIPNxV2uqcp5vYnTh","c":""},{"t":"Tmjobnjlno8hEGxN5l2ceeYHnwf","c":""},{"t":"P2LNbUN1KouRRjxlFJ7ccUFbnWg","c":""},{"t":"HGT4bEm7CoT6HMxNnB3crJUJnqd","c":""}],"yangtou":[{"t":"NUhabSIeaosYe4x8gUBcpwABn4x","c":""},{"t":"MMg4bcCNDolt0SxTcU8cRCgAnxb","c":""},{"t":"MccYb0odoojLPjx3XwacisxWn0e","c":""},{"t":"GaZqbitUIos1Rsx1gNEcOP0bnlB","c":"五号窟"},{"t":"XxfrbUTW7oYNg5xUQRec4ononwe","c":"五号窟外部全貌"},{"t":"I2iLbBpCloEfxUxHrnMcbV59n7b","c":"五号窟巨石顶部的无首佛像"}],"zhongping":[{"t":"ZzNAb2ksuoJ7tHx3JRWcSwWunGc","c":""},{"t":"N3zAb0Gbsoe758xIZoTcvLG9ndf","c":""},{"t":"ZQI4bKmzSoQPLZxToe5cEat9n3d","c":""},{"t":"JDygbxZoMomgYLxhIw1c2EgSnWm","c":"中坪二仙宫全貌"},{"t":"FiMObWzYWoHrOfxrvQscbjdgnrc","c":"戏楼全貌"},{"t":"BWO8bir0boTFSxxOMXmcSlednKk","c":"戏楼与正殿对望"}],"guzhongmiao":[{"t":"ShimbC4kwo6ORYx7rL2chLhvnzd","c":""},{"t":"OTLsbrltUoHFyex7t4kcnwe1nHe","c":""},{"t":"Z9o9bfDBQo4YgnxHVIhcNpdjn1e","c":""},{"t":"AJ4vbies8ogHdbxnUPjc04Zonyc","c":""},{"t":"R1WDbcRzvozKi4xbt5Scd67enfd","c":""},{"t":"MEu3blQNgoIlY3xfuwNc90NFnHe","c":""}],"qingmeng":[{"t":"EICzbjRrKol2EKxyvaBcLzcpnwu","c":""},{"t":"WNnBbh4x7oorLmxqw4RcP1Mpnyf","c":""},{"t":"K9lSbgSzlo732exWdigcvjIinOe","c":""},{"t":"ZJOjbUUh5oclCGxJiGDcY8Cqn6c","c":""},{"t":"QrXUbtk2OoNNh7xn0xec1w63nHb","c":""},{"t":"RjbMbahBUoSEUkxw9Xsc1y8cn1g","c":""}],"erlang":[{"t":"QGN5br7RloXGxsxjGk9cVEKBnic","c":""},{"t":"MHwtbj2uUoPzaIxkd1qcEdw4nrb","c":""},{"t":"ITCEbkulCoc8LFx02k6cXGYUnhf","c":""},{"t":"GhDUbwEPqoyDomxFf0EcyBv8nqF","c":""},{"t":"XJE4b78YnoYxWNxOfD3cXg54n9e","c":""},{"t":"MuiJbRRXjomEWmxOEmMcPlgvn7d","c":""}],"xilimen":[{"t":"MVzQbWnixob5mPxtO1EcjZS1nIg","c":""},{"t":"PdBnbOnBlo7pbkxRqXAcAYPpnIg","c":""},{"t":"UXMxbXc7PotHpfxYBRocyzBhnfh","c":""},{"t":"GbtUbY4EUowLh8xPFbRcQB86nvf","c":""},{"t":"WSPkboyxVo0NrgxgCUacsCImn3b","c":""},{"t":"WyQHbejBto3YNqx1FqtcM6sLnkc","c":""}],"dinglin":[{"t":"CYdebPL0BohPBkxfHS9cpKB4n7c","c":""},{"t":"TI1xbIpQdog9PVxgBdJcGCxJneg","c":""},{"t":"W9GOb6oQwoj6yrxTYFCcVgkXnqd","c":""},{"t":"Dpv7bKLbLoLHefxF3FzcvIvDnsg","c":""},{"t":"RZ3ybyePDoJfp7xkSgkcBMYbnrh","c":""},{"t":"CTtKbKbD9odLAwxrpWIcOIQmnMb","c":""}],"youxian":[{"t":"TswBb50TZoxKn4xQSK1cxyhUnRg","c":""},{"t":"NXJabcAHboAEoUxmtGlcA8jmnsw","c":""},{"t":"JXyybkGh8oMMw3xGwVpclhADnnh","c":""},{"t":"IrKEbaYk6oywUmxe307cUNTsn8T","c":""},{"t":"PC8ebhhQooVXkPx2xVWcOkTvn5b","c":""},{"t":"P8GvbvQEMoqGMbx6TrXcVz9cn5e","c":""}],"kaihua":[{"t":"H5wjbmzPUoPCVExZfp9cGkhwn3b","c":""},{"t":"XdbgbnFuXoKtCnxeK7Tc9s7wnOc","c":""},{"t":"A3ENbMkhsoyLdMxXzgSc9Nzqnte","c":""},{"t":"KYjYbxRSYoGV3CxhRGTcEACHn3b","c":""},{"t":"J1l5biIlKoulZKxpaKAcrkWdnob","c":""},{"t":"Ls7HbZbNZo9dOpx0qL2cI8xWneg","c":""}],"chongming":[{"t":"T8o9b8EcIo5AbbxPpeqcSosange","c":""},{"t":"SO0bbFTLwona6fxErKJccrAbnmh","c":""},{"t":"BhQDbmj1WoCqQVx9k0Ec8gP0nFf","c":""},{"t":"NvK4bDmd3oHqXbxZss8cOW37noh","c":""},{"t":"Yw40b3Vsfo5JcBxIjb2caf7TnJ4","c":""},{"t":"STJrb3BcvofoFYxNda6cUH8mnLe","c":""}],"jishi":[{"t":"POYGbY1mvoqBrFxBduEcHgjsn3g","c":""},{"t":"DkKpbMD3To4mvTx5uWWcpCnfnNc","c":""},{"t":"EEfObPXHRot6jNx1NBmcH3Pgntd","c":""},{"t":"Gu9Hbo5jxoGZnsxE94hcMmKUnnd","c":""}],"changping":[{"t":"WmhSb4vhNokfpIxEsM6cFPXEn8d","c":"长平之战遗址保护标志碑"},{"t":"Tl2KbqLU3ojLAKxJVx4cmmsrnVf","c":"秦赵两军行军路线示意图"},{"t":"ElqebYjDDoikStxaNFZcpCqnnsd","c":"丹河两岸的丘陵战场"},{"t":"N0d4bE94joRFW3xIhiYclFfEnqb","c":"骷髅庙：石砌台基与门楼"},{"t":"QpDnboSW2oJtg9x45dPcGHjGn5g","c":"山巅纪念馆全景"}],"zisheng":[{"t":"TZJvbKntKobsSJx29LOcavzWnpc","c":"资圣寺前院全景"},{"t":"TWfjbgFTGob0yBxZz7scs1vlnfe","c":"毗卢殿正面：金代原构"},{"t":"SySqbHTpkolNZXxG9ubcY0xrn1y","c":"毗卢殿与院中经幢"}],"qianfo":[{"t":"NyGNb7BjyoEOIsxrv7JciMepn5b","c":"千佛造像碑碑身：砂石质、梯形、四面造像"},{"t":"AyGSbTfOdoA0uWxtbrJc7JwMnHd","c":"碑座与保护围栏"},{"t":"PJV3bGXuLooZeVxS6nwc5bLOnge","c":"建南村中的碑与碑亭"}],"jinfeng":[{"t":"TsYub90RNoLzG4xr0gJcbiRnnjh","c":"山坳中的金峰寺全景"},{"t":"B8dZbCu8WoOoIdxS3v8cLRFHnhg","c":"寺内碑刻"},{"t":"ZdSfbNQzboDBFgxYGtocNNrOnge","c":"由山门内望院落"},{"t":"HADkbNKpOoPENJxEvaJc6DbdnZd","c":"雪后的正殿与配殿"}],"tuanxi":[{"t":"HtRzbNXAkoTYCKxrS97cMwMKnRg","c":"炎帝殿正殿：前设香炉供桌"},{"t":"LpKSbh9h3oe525xU7k5cjFHtn9g","c":"团西炎帝庙省保标志碑"},{"t":"QMxNbxirQof78HxTy4OcQPOgntc","c":"俯瞰二进院落与戏台"}],"lianghugroup":[{"t":"Q8mCblqKNo4XUoxa9rHcJJYTnib","c":"良户村依山傍水的村貌"},{"t":"K2Anb84ypoKAjsxzYCoc5MwZnnc","c":"古建筑群保护标志碑"},{"t":"Q3dAb0aJSoP249xiaA4cvVz5nFe","c":"明清院落连片的屋顶"}],"hexiyuhuang":[{"t":"WnhrbNiwtoHMZVxVcVzcK1jbnbb","c":"河西玉皇庙院落俯瞰"},{"t":"IAiNbjNxCoyrOIx1xCYcJ860nD9","c":"省保标志碑"},{"t":"Xw09bzg5SozR9HxpsancKLCjnPg","c":"正殿前檐与斗拱"}],"xiyaotou":[{"t":"CVMSbvrYWoQJEYx2xz6csfZMnXc","c":"村中院落屋顶与街巷"},{"t":"SJrybyynJoh0wtxfSWQcrp3Ynlc","c":"省保标志碑"},{"t":"FlTtbELWlo9pbDxsnxlcwm71nfI","c":"民居正房与院门"},{"t":"Gn9tbXpwLo3uLRx0oNscnHoKnLh","c":"砖砌拱券院门"}],"guzhai":[{"t":"YbNSbe2vAoIOWDxV8xGcAEnynE9","c":"高地上的庙院与戏台"},{"t":"QMNvbSKHqo8OQoxXyilcXNh7nEg","c":"古寨汤王庙省保标志碑"},{"t":"E6odbKc95oUiGcx2e5ZctOgIn5e","c":"正殿：前檐石柱与斗拱"}],"jianbei":[{"t":"PlN4bg1nboh5isxo45ocYMm3nTc","c":"建北文庙院落俯瞰"},{"t":"DQjhbi2I6osqi2x1SaWcOimbnSe","c":"建北文庙（宣圣庙）省保标志碑"},{"t":"ImIJbjq7ToUOvMxzXMPcNHHfn5e","c":"正殿与东西厢房"}],"fudi":[{"t":"KkX6bHGJzoI2DGx4WnWc0Eblnwf","c":"庙内碑石（局部）"}],"xingcun":[{"t":"HmIjbxsmbo2X4YxBfW2crKzQnWd","c":"正殿与月台、踏道"},{"t":"J4mkbt9LyohTT8xqTykcSWAFn9f","c":"邢村炎帝庙省保标志碑"}],"mixi":[{"t":"UPzUbfhmeogoVgxc82cc7WtQnrg","c":"正殿：悬山顶、琉璃脊、前廊"},{"t":"ZFTmbU44KoNCPkxBh78cP2tbnWd","c":"米西显圣观省保标志碑"}],"ruiyun":[{"t":"AP1Ubwk8xoJZVCxCObXcfr7dnoc","c":"大殿：元代遗构"},{"t":"E08UbDMeTo3stgxVS3Pchi37nqd","c":"高平瑞云观省保标志碑"}],"qinzhuang":[{"t":"OXE7bTRcYojIAPxkovmcbL4znlg","c":"正殿与院落"},{"t":"GTXzbIejcow6kCxcFs9ci681nHg","c":"秦庄玉皇庙省保标志碑"}],"jiaohe":[{"t":"DXr4bdlFSoawIsximlncpDgDntc","c":"东华观院落与正殿"},{"t":"TZ0rbTvLroBpEXx5s2icVOxBnBh","c":"焦河东华观省保标志碑"}],"wangjiang":[{"t":"WsNcbjrEAohldTxVqL5ctrIGnzh","c":"洞真观正殿"},{"t":"HyTWb92i6o1PtixSvRicmTugnLh","c":"王降洞真观省保标志碑"}],"hexisanzong":[{"t":"O0L0bkBowoWccyxGDeHcE7denMg","c":"正殿：前檐石柱，梁架外露"},{"t":"BliJbDeWoovLpsxV9aGcyjE8nCh","c":"河西三嵕庙省保标志碑"}],"shuangquan":[{"t":"N2tobIx3Ro4DswxGVOdchjLAnVc","c":"院内台阶与正殿"},{"t":"FakHbn0B0oEdvpxUZ2hcJsi6n3b","c":"双泉迎神馆省保标志碑"}],"nanyang":[{"t":"IXFxbpNIGosi2lxQcY0cRdRenug","c":"正房与院落"},{"t":"UOWPb67EXociToxzxA7cc6NLn8d","c":"南杨贾氏民居省保标志碑"}]};
+
 
 const SITES = [
 {
@@ -979,7 +1649,7 @@ function viewSite(id){
   if(i<0){ location.hash="#/"; return; }
   const s = SITES[i];
   const prev = SITES[i-1], next = SITES[i+1];
-  const rubs = (s.rubbings||[]).map(k=>`<a href="#/rub">📜 碑拓参考：${esc(RUBBINGS[k].t)}</a>`).join("");
+  const rubs = (s.rubbings||[]).map(k=>`<a href="#/rub/${k}">📜 碑拓参考：${esc(RUBBINGS[k].t)}</a>`).join("");
 
   $("#app").innerHTML = `
   <div class="detail">
@@ -1085,10 +1755,11 @@ function viewRub(){
     </p>
     <div class="rubs">
       ${Object.keys(RUBBINGS).map(k=>`
-        <div class="rub">
+        <a class="rub" href="#/rub/${k}">
           <img src="${RUBBINGS[k].img}" alt="${esc(RUBBINGS[k].t)}" loading="lazy">
-          <div class="cap"><b>${esc(RUBBINGS[k].t)}</b><span>${esc(RUBBINGS[k].s)}</span></div>
-        </div>`).join("")}
+          <div class="cap"><b>${esc(RUBBINGS[k].t)}</b><span>${esc(RUBBINGS[k].s)}</span>
+          <span class="more">查看细部 · 可放大缩放 →</span></div>
+        </a>`).join("")}
     </div>
 
     <div class="two-col" style="margin-top:26px">
@@ -1107,6 +1778,133 @@ function viewRub(){
       </div>
     </div>
   </div>`;
+}
+
+/* ---------- 碑拓详情：单幅放大 + 缩放 ---------- */
+function viewRubDetail(key){
+  const keys = Object.keys(RUBBINGS);
+  const k = RUBBINGS[key] ? key : keys[0];
+  const r = RUBBINGS[k];
+  const i = keys.indexOf(k), prev = keys[(i-1+keys.length)%keys.length], next = keys[(i+1)%keys.length];
+  $("#app").innerHTML = `
+  <div class="detail">
+    <div class="crumb"><a href="#/">古建图谱</a> ／ <a href="#/rub">碑拓参考</a> ／ <span>${esc(r.t)}</span></div>
+    <div class="section-head" style="margin-top:8px">
+      <h2>${esc(r.t)}</h2>
+      <span class="cnt">${i+1} / ${keys.length} 幅图版</span>
+    </div>
+    <div class="rubview">
+      <div class="zv" id="zv" aria-label="拓片查看区，可缩放拖动">
+        <img id="zvimg" src="${r.img}" alt="${esc(r.t)}">
+      </div>
+      <div class="zvtools">
+        <button id="zvOut" aria-label="缩小">−</button>
+        <span class="pct" id="zvPct">100%</span>
+        <button id="zvIn" aria-label="放大">+</button>
+        <button id="zvReset">复位</button>
+        <a id="zvOpen" href="${r.img}" target="_blank" rel="noopener">查看原图 ↗</a>
+      </div>
+      <div class="zvhint">双指捏合或滚轮缩放，单指拖动平移；双击放大 / 复位。</div>
+      <div class="zvthumbs">
+        ${keys.map(kk=>`<a href="#/rub/${kk}" class="${kk===k?"on":""}" aria-label="${esc(RUBBINGS[kk].t)}">
+          <img src="${RUBBINGS[kk].img}" alt="${esc(RUBBINGS[kk].t)}" loading="lazy"></a>`).join("")}
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:22px">
+      <h2><span class="dot"></span>图版说明</h2>
+      <p style="margin:0 0 14px;color:var(--ink-2);font-size:14px;line-height:1.85">${esc(r.s)}</p>
+      ${k==="bei_full" ? `<p class="note" style="margin:0 0 14px">图版来源：公开影印本扫描。右下角“孔夫子旧书网”字样为原平台水印，读字时略过即可。</p>` : ""}
+      <ul class="hl">
+        <li><i>1</i><span>拓片黑白深浅看的是字口深浅与拓工手法，不是墨色“脏”；笔画断处多为石面剥泐。</span></li>
+        <li><i>2</i><span>放大后可数行款、看界格：碑文多为正书，碑额常用篆书，碑阴题名多为小字行楷。</span></li>
+        <li><i>3</i><span>同一块碑的不同拓本可能相差几十年，后人剜改、补刻都留在纸上，可两幅对着比。</span></li>
+      </ul>
+      <div class="rub-links">
+        <a href="#/site/kaihua">📜 相关古建：开化寺（国保）</a>
+        <a href="#/rub/${prev}">← 上一幅</a>
+        <a href="#/rub/${next}">下一幅 →</a>
+        <a href="#/rub">返回全部图版</a>
+      </div>
+    </div>
+  </div>`;
+  bindZoomer();
+}
+
+function bindZoomer(){
+  const box = $("#zv"), img = $("#zvimg");
+  if(!box || !img) return;
+  const pct = $("#zvPct");
+  let k = 1, x = 0, y = 0;
+  const MAX = 6;
+  const apply = ()=>{
+    img.style.transform = `translate3d(${x}px,${y}px,0) scale(${k})`;
+    if(pct) pct.textContent = Math.round(k*100) + "%";
+  };
+  const clamp = ()=>{
+    const mx = (k-1)*box.clientWidth/2, my = (k-1)*box.clientHeight/2;
+    x = Math.min(mx, Math.max(-mx, x));
+    y = Math.min(my, Math.max(-my, y));
+  };
+  const setK = (nk, cx, cy)=>{
+    nk = Math.min(MAX, Math.max(1, nk));
+    const rect = box.getBoundingClientRect();
+    const ox = cx - rect.left - rect.width/2, oy = cy - rect.top - rect.height/2;
+    const f = nk / k;
+    x = ox - (ox - x) * f;
+    y = oy - (oy - y) * f;
+    k = nk; clamp(); apply();
+  };
+  apply();
+  const fit = ()=>{
+    if(!img.naturalWidth) return;
+    const ar = img.naturalHeight / img.naturalWidth;
+    box.style.height = Math.round(Math.min(560, Math.max(200, box.clientWidth * ar))) + "px";
+  };
+  if(img.complete) fit(); else img.addEventListener("load", fit);
+  box.addEventListener("wheel", e=>{ e.preventDefault(); setK(k * (e.deltaY > 0 ? 0.86 : 1.16), e.clientX, e.clientY); }, {passive:false});
+
+  const pts = new Map();
+  let drag = null;
+  box.addEventListener("pointerdown", e=>{
+    try{ box.setPointerCapture(e.pointerId); }catch(_){}
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    box.classList.add("drag");
+    if(pts.size === 1){ drag = {mode:"pan", x:e.clientX, y:e.clientY, px:x, py:y}; }
+    else if(pts.size === 2){
+      const a = [...pts.values()];
+      drag = {mode:"pinch", d:Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y), k};
+    }
+  });
+  box.addEventListener("pointermove", e=>{
+    if(!pts.has(e.pointerId)) return;
+    pts.set(e.pointerId, {x:e.clientX, y:e.clientY});
+    const a = [...pts.values()];
+    if(pts.size === 1 && drag && drag.mode === "pan"){
+      x = drag.px + (e.clientX - drag.x);
+      y = drag.py + (e.clientY - drag.y);
+      clamp(); apply();
+    } else if(pts.size === 2 && drag && drag.mode === "pinch"){
+      const d = Math.hypot(a[0].x-a[1].x, a[0].y-a[1].y);
+      if(drag.d > 10) setK(drag.k * d / drag.d, (a[0].x+a[1].x)/2, (a[0].y+a[1].y)/2);
+    }
+  });
+  const end = e=>{
+    pts.delete(e.pointerId);
+    if(!pts.size){ box.classList.remove("drag"); drag = null; }
+    else { const a = [...pts.values()]; drag = {mode:"pan", x:a[0].x, y:a[0].y, px:x, py:y}; }
+  };
+  box.addEventListener("pointerup", end);
+  box.addEventListener("pointercancel", end);
+  box.addEventListener("dblclick", e=>{
+    if(k > 1.05){ k = 1; x = 0; y = 0; apply(); }
+    else { setK(2.6, e.clientX, e.clientY); }
+  });
+  const center = ()=>{ const rc = box.getBoundingClientRect(); return [rc.left+rc.width/2, rc.top+rc.height/2]; };
+  const zin = $("#zvIn"), zout = $("#zvOut"), zreset = $("#zvReset");
+  if(zin) zin.onclick = ()=>{ const c = center(); setK(k*1.4, c[0], c[1]); };
+  if(zout) zout.onclick = ()=>{ const c = center(); setK(k/1.4, c[0], c[1]); };
+  if(zreset) zreset.onclick = ()=>{ k = 1; x = 0; y = 0; apply(); };
 }
 
 /* ================= 知识 ================= */
@@ -1165,26 +1963,46 @@ function viewKnow(){
 
 /* ================= 路由 ================= */
 function render(){
+  stopAudio();
   const h = location.hash || "#/";
   document.querySelectorAll("nav.mainnav a").forEach(a=>{
     const k = a.dataset.nav;
     a.classList.toggle("on", (k==="home" && (h==="#/"||h.startsWith("#/site"))) || (k==="rub"&&h.startsWith("#/rub")) || (k==="know"&&h.startsWith("#/know")));
   });
   if(h.startsWith("#/site/")) viewSite(h.slice(7));
+  else if(h.startsWith("#/rub/")) viewRubDetail(h.slice(6));
   else if(h.startsWith("#/rub")) viewRub();
   else if(h.startsWith("#/know")) viewKnow();
   else viewHome();
   window.scrollTo({top:0,behavior:"instant"});
 }
 window.addEventListener("hashchange", render);
-render();
+/* 延后首屏渲染：等本文件末尾对 viewSite / viewHome 的覆盖定义完成后再渲染，
+   否则直接用 #/site/省保id 这类深链打开时会被旧版 viewSite 弹回首页 */
+setTimeout(render, 0);
 
 /* =================================================================
-   多级文物扩展：国保 22 + 省保 22 + 市保 37 + 一般不可移动文物
+   多级文物扩展：国保 22 + 省保 22 + 市保 135 + 一般不可移动文物
    ================================================================= */
 SITES.forEach(s=>{ s.tier = "国保"; });
 
 const TIER_CN = {国保:"国保", 省保:"省保", 市保:"市保", 一般:"不可移动"};
+/* 按类别给一句“到现场看什么”，只讲观察方法，不虚构史实 */
+const TYPE_TIP = {
+  庙宇:"看庙先看三样：山门与戏台的位置关系、正殿的斗栱出檐、殿内是否还留着塑像壁画。",
+  佛寺:"看佛寺先看中轴：山门、正殿、后殿的层级高低，再看正殿斗栱与梁架题记。",
+  道观:"看道观先分前后：前殿多供神像、后殿多为楼阁，重点看斗栱与砖券台基。",
+  民居:"看民居看门：门楼、门墩石、墀头砖雕和院落进深，门墩上的题记常有确切年代。",
+  楼阁:"看楼阁看层：下为砖券台基、上为木构，券门、平腰檐、平座是不是原构，一眼能辨清代做法。",
+  戏台:"看戏台看三面：台口朝向、台基高度与两侧耳房，多数村戏台与庙门相对。",
+  石窟:"看石窟看龛形与衣纹，砂岩怕水怕手汗，不要触摸造像、不要用闪光灯。",
+  遗址:"遗址多在田间，先找保护标志碑与界桩，地表陶片不要采集、夯土断面不要掏挖。",
+  古墓:"封土、神道与石像是主要标识，不要攀爬封土，也不要试掘。",
+  塔:"看塔看层数与收分，砖塔注意檐下斗栱是否为仿木砖雕。",
+  碑刻:"看碑刻先读碑额，再读碑文，最后看碑阴题名与捐资。",
+  其他:"先找保护标志碑核对名称与批次，再看现存建筑哪些是原构、哪些是后来补配。"
+};
+function SEE_TIP(s){ return TYPE_TIP[s.type] || TYPE_TIP["其他"]; }
 const TIER_CLS = {国保:"t1", 省保:"t2", 市保:"t3", 一般:"t4"};
 
 /* ---------- 省保 22 处 ---------- */
@@ -1323,7 +2141,7 @@ const PROV = [
  visit:"山野石窟，需步行上山；造像裸露，请勿触摸、拓印。"}
 ];
 
-/* ---------- 市保 37 处 ---------- */
+/* ---------- 市保（原有 37 处，另见文末补齐段） ---------- */
 const CITY = [
 {id:"tuandongkuixing",name:"团东村魁星楼",tier:"市保",type:"楼阁",eraTag:"清",era:"清",batch:"高平市级第一批（2020）",town:"神农镇",village:"团东村",summary:"砖木结构六角三层歇山楼阁，占地约 47 平方米，与团东清化寺同村。"},
 {id:"qiucun",name:"邱村炎帝庙",tier:"市保",type:"祠庙",eraTag:"明",era:"明、清",batch:"高平市级第一批（2020）",town:"神农镇",village:"邱村",summary:"又称邱村炎帝大庙，一进院落约 379 平方米，现存清代正殿、配殿与跨院。"},
@@ -1374,7 +2192,106 @@ const CITY = [
  intro:"圆融寺在神农镇中村村北，坐北朝南，现存一进院落，院内遗存南殿、春秋楼和西朵殿，另有北殿遗址。春秋楼与西朵殿为清代遗构，南殿是寺内最古老、最完整的单体木构，斗栱、梁架保留宋金特征。",
  highlights:["南殿四铺作斗栱、昂形耍头，四椽栿后对搭牵用三柱，驼峰隔架，属早期做法。","后门门枕石有“至元二十二年岁次乙酉孟夏……”题记，为元代遗物。","2023 年公布为高平市级，2024 年起由省级财政资金支持修缮，是“修旧如旧”的近年样本。"],
  steles:["后门门枕石元代至元二十二年（1285）题记。"],
- visit:"村中寺院，修缮后仍由村委与文物部门管理；入内请先联系。"}
+ visit:"村中寺院，修缮后仍由村委与文物部门管理；入内请先联系。"},
+/* ---------- 补齐市保：高平市级第一批近现代与石刻 11 处、晋城市第三批 86 处 ---------- */
+{id:"zailibingzhan",name:"宰李村八路军兵站旧址",alias:"宰李玉皇庙",tier:"市保",type:"旧址",eraTag:"清",era:"清",batch:"高平市级第一批（2020）",town:"河西镇",village:"宰李村",summary:"河西镇宰李村，借用宰李玉皇庙设站，清代建筑，高平市级第一批。"},
+{id:"zhangbielieshi",name:"张壁村革命烈士纪念碑",tier:"市保",type:"纪念碑",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"米山镇",village:"张壁村",summary:"米山镇张壁村，革命烈士纪念碑，高平市级第一批。"},
+{id:"chenshanxianwei",name:"陈山村高平县委旧址",alias:"陈山汤王庙",tier:"市保",type:"旧址",eraTag:"清",era:"清",batch:"高平市级第一批（2020）",town:"原村乡",village:"陈山村",summary:"原村乡陈山村，抗战时期高平县委驻地，借用陈山汤王庙，清代建筑。"},
+{id:"pingtoujinianta",name:"平头村抗战殉国革命烈士纪念塔",tier:"市保",type:"纪念碑",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"北诗镇",village:"平头村",summary:"北诗镇平头村，抗战殉国烈士纪念塔，高平市级第一批。"},
+{id:"wangjianglieshi",name:"王降村烈士纪念碑",tier:"市保",type:"纪念碑",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"北城街街道",village:"王降村",summary:"北城街街道王降村，烈士纪念碑，高平市级第一批。"},
+{id:"zhuangtoulieshi",name:"庄头村阵亡烈士碑",tier:"市保",type:"纪念碑",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"马村镇",village:"庄头村",summary:"马村镇庄头村，阵亡烈士碑，高平市级第一批。"},
+{id:"zaozhichangjiuzhi",name:"晋冀鲁豫边区政府造纸厂旧址",alias:"永禄大王庙",tier:"市保",type:"旧址",eraTag:"清",era:"清",batch:"高平市级第一批（2020）",town:"北城街街道",village:"永禄村（原永禄乡）",summary:"北城街街道永禄村，边区政府造纸厂旧址，设于永禄大王庙内，清代建筑。"},
+{id:"shimolieshilingyuan",name:"石末村烈士陵园",tier:"市保",type:"陵园",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"石末乡",village:"石末村",summary:"石末乡石末村，烈士陵园，高平市级第一批。"},
+{id:"fenghelingyuan",name:"凤和社区烈士陵园",tier:"市保",type:"陵园",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"东城街街道",village:"凤和社区",summary:"东城街街道凤和社区，烈士陵园，高平市级第一批。"},
+{id:"cuijianguoguju",name:"一级战斗英雄崔建国故居",tier:"市保",type:"故居",eraTag:"近现代",era:"近现代",batch:"高平市级第一批（2020）",town:"寺庄镇",village:"碾河村山底自然村",summary:"寺庄镇碾河村山底自然村，志愿军一级战斗英雄崔建国出生地，2021 年修缮并布展。"},
+{id:"dayechuanjingchuang",name:"大野川村关帝庙经幢",tier:"市保",type:"石刻",eraTag:"唐",era:"唐",batch:"高平市级第一批（2020）",town:"野川镇",village:"大野川村",summary:"野川镇大野川村，唐代经幢，高平市级第一批中唯一一处石刻。"},
+{id:"yizhuangbiyunsi",name:"义庄碧云寺",tier:"市保",type:"佛寺",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"义庄村",summary:"河西镇义庄村南，清代佛寺，晋城市第三批市保。"},
+{id:"qiaocunguandimiao",name:"乔村关帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"乔村",summary:"河西镇乔村村中，清代庙宇，晋城市第三批市保。"},
+{id:"guocunchongmingsi",name:"郭村崇明寺",tier:"市保",type:"佛寺",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"米山镇",village:"郭村",summary:"米山镇郭村西北，清代佛寺，晋城市第三批市保。"},
+{id:"dongzhaihaishenmiao",name:"东宅海神庙",tier:"市保",type:"庙宇",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"马村镇",village:"东宅村",summary:"马村镇东宅村西南，明至清庙宇，晋城市第三批市保。"},
+{id:"pingtouzhushenmiao",name:"平头诸神庙",tier:"市保",type:"庙宇",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"北诗镇",village:"平头村",summary:"北诗镇平头村东，明至清庙宇，晋城市第三批市保。"},
+{id:"lianghulongzhai",name:"良户蟠龙寨",tier:"市保",type:"堡寨",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"原村乡",village:"良户村",summary:"原村乡良户村北，明至清堡寨，晋城市第三批市保。"},
+{id:"xilimenzushimiao",name:"西李门祖师庙",tier:"市保",type:"庙宇",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"河西镇",village:"西李门村",summary:"河西镇西李门村西，明至清庙宇，晋城市第三批市保。"},
+{id:"shangmayouyingxianqiao",name:"上马游迎仙桥",tier:"市保",type:"桥梁",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"原村乡",village:"上马游村",summary:"原村乡上马游村西，明代桥梁，晋城市第三批市保。"},
+{id:"guojiaoyuhuangmiao",name:"果角玉皇庙",tier:"市保",type:"庙宇",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"陈区镇",village:"西坡村",summary:"陈区镇西坡村果角自然村北，明至清庙宇，晋城市第三批市保。"},
+{id:"gukoucunmiao",name:"谷口村骷髅庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"谷口村",summary:"南城街街道谷口村村中，清代庙宇，晋城市第三批市保。"},
+{id:"gukoucunjimiao",name:"谷口村济渎庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"谷口村",summary:"南城街街道谷口村村中，清代庙宇，晋城市第三批市保。"},
+{id:"zhuangzicunguandimiao",name:"庄子村关帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"庄子村",summary:"南城街街道庄子村村中，清代庙宇，晋城市第三批市保。"},
+{id:"shangfucuncangmiao",name:"上扶村仓颉庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北城街街道",village:"永录乡上扶村",summary:"北城街街道（原永录乡）上扶村村中，清代庙宇，晋城市第三批市保。"},
+{id:"shangyechuantangwangmiao",name:"上野川汤王庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"野川镇",village:"上野川村",summary:"野川镇上野川村北，清代庙宇，晋城市第三批市保。"},
+{id:"changjiagouyandimiao",name:"常家沟炎帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"野川镇",village:"东沟村",summary:"野川镇东沟村常家沟自然村西，清代庙宇，晋城市第三批市保。"},
+{id:"yongningzhaizushimiao",name:"永宁寨祖师庙",tier:"市保",type:"堡寨",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"永宁寨村",summary:"河西镇永宁寨村西，清代堡寨，晋城市第三批市保。"},
+{id:"hexinanzhuangguandimiao",name:"河西南庄关帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"南庄村",summary:"河西镇南庄村西，清代庙宇，晋城市第三批市保。"},
+{id:"paibeiyandimiao",name:"徘北炎帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"三甲镇",village:"徘北村",summary:"三甲镇徘北村村中，清代庙宇，晋城市第三批市保。"},
+{id:"paibeizhenwumiao",name:"徘北真武庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"三甲镇",village:"徘北村",summary:"三甲镇徘北村村中，清代庙宇，晋城市第三批市保。"},
+{id:"xinzhuangfotangmiao",name:"新庄佛堂庙",tier:"市保",type:"庙宇",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"河西镇",village:"新庄村",summary:"河西镇新庄村东北，明至清庙宇，晋城市第三批市保。"},
+{id:"gukoucunyetieyizhi",name:"谷口村冶铁遗址",tier:"市保",type:"遗址",eraTag:"战国至汉",era:"战国至汉",batch:"晋城市级（第三批）",town:"南城街街道",village:"谷口村",summary:"南城街街道谷口村东北，战国至汉遗址，晋城市第三批市保。"},
+{id:"gukouyizhi",name:"谷口遗址",tier:"市保",type:"遗址",eraTag:"旧石器时代至汉",era:"旧石器时代至汉",batch:"晋城市级（第三批）",town:"南城街街道",village:"谷口村",summary:"南城街街道谷口村北，旧石器时代至汉遗址，晋城市第三批市保。"},
+{id:"gaopingbeichenyizhi",name:"高平北陈遗址",tier:"市保",type:"遗址",eraTag:"新石器时代",era:"新石器时代",batch:"晋城市级（第三批）",town:"南城街街道",village:"北陈村",summary:"南城街街道北陈村东南约1000米，新石器时代遗址，晋城市第三批市保。"},
+{id:"sanjiabeizhuangyizhi",name:"三甲北庄遗址",tier:"市保",type:"遗址",eraTag:"新石器时代",era:"新石器时代",batch:"晋城市级（第三批）",town:"三甲镇",village:"北庄村",summary:"三甲镇北庄村东南约20米，新石器时代遗址，晋城市第三批市保。"},
+{id:"xilimenyizhi",name:"西李门遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至汉",era:"新石器时代至汉",batch:"晋城市级（第三批）",town:"河西镇",village:"西李门村",summary:"河西镇西李门村西台地，新石器时代至汉遗址，晋城市第三批市保。"},
+{id:"dongzhouyizhi",name:"东周遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至战国",era:"新石器时代至战国",batch:"晋城市级（第三批）",town:"马村镇",village:"东起东周村",summary:"马村镇东起东周村西、西周村东北，新石器时代至战国遗址，晋城市第三批市保。"},
+{id:"yangjiazhuangyizhi",name:"杨家庄遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至战国",era:"新石器时代至战国",batch:"晋城市级（第三批）",town:"寺庄镇",village:"杨家庄西南100米处",summary:"寺庄镇杨家庄西南100米处，新石器时代至战国遗址，晋城市第三批市保。"},
+{id:"jingjuyizhi",name:"靖居遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至战国",era:"新石器时代至战国",batch:"晋城市级（第三批）",town:"寺庄镇",village:"靖居村",summary:"寺庄镇靖居村丹河东、北岸台地，新石器时代至战国遗址，晋城市第三批市保。"},
+{id:"sanjiaxingcunyizhi",name:"三甲邢村遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至汉",era:"新石器时代至汉",batch:"晋城市级（第三批）",town:"三甲镇",village:"邢村",summary:"三甲镇邢村南东仓河西岸台地，新石器时代至汉遗址，晋城市第三批市保。"},
+{id:"chenquyizhi",name:"陈区遗址",tier:"市保",type:"遗址",eraTag:"新石器时代至汉",era:"新石器时代至汉",batch:"晋城市级（第三批）",town:"陈区镇",village:"陈区村",summary:"陈区镇陈区村东北东仓河西岸台地，新石器时代至汉遗址，晋城市第三批市保。"},
+{id:"bofangzushige",name:"伯方祖师阁",tier:"市保",type:"楼阁",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"寺庄镇",village:"伯方村",summary:"寺庄镇伯方村东北，明代楼阁，晋城市第三批市保。"},
+{id:"yuancunyizhi",name:"原村遗址",tier:"市保",type:"遗址",eraTag:"战国至汉",era:"战国至汉",batch:"晋城市级（第三批）",town:"原村乡",village:"原村",summary:"原村乡原村南耕地里，战国至汉遗址，晋城市第三批市保。"},
+{id:"liyuanchongzhengqiao",name:"梨园崇正桥",tier:"市保",type:"桥梁",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"南城街街道",village:"梨园村",summary:"南城街街道梨园村东，明代桥梁，晋城市第三批市保。"},
+{id:"yangtoushanshennongmiaoyizhi",name:"羊头山神农庙遗址",tier:"市保",type:"遗址",eraTag:"唐至明",era:"唐至明",batch:"晋城市级（第三批）",town:"神农镇",village:"李家庄村",summary:"神农镇李家庄村西北羊头山上，唐至明遗址，晋城市第三批市保。"},
+{id:"kongcangchengzhi",name:"空仓城址",tier:"市保",type:"遗址",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"马村镇",village:"阁老村",summary:"马村镇阁老村西老马岭上，明代遗址，晋城市第三批市保。"},
+{id:"jiaohehuerfen",name:"交河虎耳坟",tier:"市保",type:"古墓",eraTag:"明至清",era:"明至清",batch:"晋城市级（第三批）",town:"原村乡",village:"交河村",summary:"原村乡交河村牛家山北坡，明至清古墓，晋城市第三批市保。"},
+{id:"xingcunshita",name:"邢村石塔",tier:"市保",type:"塔",eraTag:"唐",era:"唐代",batch:"晋城市级（第三批）",town:"三甲镇",village:"邢村",summary:"三甲镇邢村西北，唐代塔，晋城市第三批市保。"},
+{id:"zhangzhuangpengsongmiao",name:"章庄蓬松庙",tier:"市保",type:"庙宇",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"原村乡",village:"章庄村",summary:"原村乡章庄村与良户村交界处，明代庙宇，晋城市第三批市保。"},
+{id:"yangjiazhuangcunguanyinmiao",name:"杨家庄村观音庙",tier:"市保",type:"道观",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"米山镇",village:"东善村",summary:"米山镇东善村杨家庄自然村村中，明代道观，晋城市第三批市保。"},
+{id:"beilicunyandimiao",name:"北李村炎帝庙",tier:"市保",type:"庙宇",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"三甲镇",village:"北李村",summary:"三甲镇北李村西北，明代庙宇，晋城市第三批市保。"},
+{id:"goujiacunjiangwanggong",name:"苟家村降王宫",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"建宁乡",village:"苟家村",summary:"建宁乡苟家村北，清代庙宇，晋城市第三批市保。"},
+{id:"yonglujiangjunlingdao",name:"永录将军岭驿道",tier:"市保",type:"遗址",eraTag:"东周",era:"东周",batch:"晋城市级（第三批）",town:"北城街街道",village:"永录乡永录村",summary:"北城街街道（原永录乡）永录村西北约500米将军岭上，东周遗址，晋城市第三批市保。"},
+{id:"danzhulingshiku",name:"丹朱岭石窟",tier:"市保",type:"石刻",eraTag:"北魏",era:"北魏",batch:"晋城市级（第三批）",town:"寺庄镇",village:"什善村",summary:"寺庄镇什善村后山自然村北丹朱岭上，北魏石刻，晋城市第三批市保。"},
+{id:"shangzhuangguanyintang",name:"上庄观音堂",tier:"市保",type:"道观",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"上庄村",summary:"南城街街道上庄村西南，清代道观，晋城市第三批市保。"},
+{id:"qinchenghuangwangmiao",name:"秦城皇王庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"秦城村",summary:"原村乡秦城村中，清代庙宇，晋城市第三批市保。"},
+{id:"fengcuntangwangmiao",name:"冯村汤王庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"冯村",summary:"原村乡冯村中，清代庙宇，晋城市第三批市保。"},
+{id:"xiamayouyuhuangmiao",name:"下马游玉皇庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"下马游村",summary:"原村乡下马游村中，清代庙宇，晋城市第三批市保。"},
+{id:"chenzhuangwanshougong",name:"陈庄万寿宫",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"陈庄村",summary:"原村乡陈庄村中，清代庙宇，晋城市第三批市保。"},
+{id:"xigoutangwangmiao",name:"西沟汤王庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"下董峰村",summary:"原村乡下董峰村西沟自然村东北，清代庙宇，晋城市第三批市保。"},
+{id:"shanshuangshengshengong",name:"晁山双圣神宫",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"石末乡",village:"晁山村",summary:"石末乡晁山村中，清代庙宇，晋城市第三批市保。"},
+{id:"jiaoheyandimiao",name:"焦河炎帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"焦河村",summary:"河西镇焦河村北，清代庙宇，晋城市第三批市保。"},
+{id:"beishidamiao",name:"北诗大庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北诗镇",village:"北诗村",summary:"北诗镇北诗村中，清代庙宇，晋城市第三批市保。"},
+{id:"xiadongfengbailonggong",name:"下董峰白龙宫",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"下董峰村",summary:"原村乡下董峰村西北，清代庙宇，晋城市第三批市保。"},
+{id:"shicunsiyanjing",name:"石村四眼井",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"陈区镇",village:"石村",summary:"陈区镇石村村西，清代庙宇，晋城市第三批市保。"},
+{id:"midongqifoshanshiku",name:"米东七佛山石窟",tier:"市保",type:"石刻",eraTag:"北魏",era:"北魏",batch:"晋城市级（第三批）",town:"米山镇",village:"米东村",summary:"米山镇米东村七佛山山腰上，北魏石刻，晋城市第三批市保。"},
+{id:"shitanghuishiku",name:"石堂会石窟",tier:"市保",type:"石刻",eraTag:"北魏至明",era:"北魏至明",batch:"晋城市级（第三批）",town:"陈区镇",village:"大山村",summary:"陈区镇大山村石堂会自然村北，北魏至明石刻，晋城市第三批市保。"},
+{id:"dafoshanshiku",name:"大佛山石窟",tier:"市保",type:"石刻",eraTag:"北齐",era:"北齐",batch:"晋城市级（第三批）",town:"米山镇",village:"张壁村",summary:"米山镇张壁村西北大佛山山腰上，北齐石刻，晋城市第三批市保。"},
+{id:"youxianshanshiku",name:"游仙山石窟",tier:"市保",type:"石刻",eraTag:"明",era:"明代",batch:"晋城市级（第三批）",town:"陈区镇",village:"郭家沟村",summary:"陈区镇郭家沟村西牛家庄自然村北游仙山山腰处，明代石刻，晋城市第三批市保。"},
+{id:"moaokangriminzhuzhengfujiuzhi",name:"模凹抗日民主政府旧址",tier:"市保",type:"旧址",eraTag:"民国三十一年（1942）",era:"民国三十一年(1942)",batch:"晋城市级（第三批）",town:"野川镇",village:"圪台村",summary:"野川镇圪台村模凹自然村中，民国三十一年（1942），晋城市第三批市保。"},
+{id:"wayaotoulieshijinianbei",name:"瓦窑头烈士纪念碑",tier:"市保",type:"纪念碑",eraTag:"民国三十五(1946)",era:"民国三十五年(1946)",batch:"晋城市级（第三批）",town:"南城街街道",village:"瓦窑头村",summary:"南城街街道瓦窑头村西，民国三十五年(1946)近现代，晋城市第三批市保。"},
+{id:"shimofanshenjinianbei",name:"石末翻身纪念碑",tier:"市保",type:"纪念碑",eraTag:"民国三十五(1946)",era:"民国三十五年(1946)",batch:"晋城市级（第三批）",town:"石末乡",village:"石末村",summary:"石末乡石末村中，民国三十五年(1946)近现代，晋城市第三批市保。"},
+{id:"sanjiadisiqukangzhanlieshijinianbei",name:"三甲第四区抗战烈士纪念碑",tier:"市保",type:"纪念碑",eraTag:"民国三十六(1947)",era:"民国三十六年(1947)",batch:"晋城市级（第三批）",town:"三甲镇",village:"三甲南村",summary:"三甲镇三甲南村中，民国三十六年(1947)近现代，晋城市第三批市保。"},
+{id:"gaopinglieshilingyuan",name:"高平烈士陵园",tier:"市保",type:"陵园",eraTag:"1959",era:"1959 年",batch:"晋城市级（第三批）",town:"南城街街道",village:"城南社区",summary:"南城街街道城南社区，1959 年近现代，晋城市第三批市保。"},
+{id:"ducunguandimiao",name:"杜村关帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"河西镇",village:"杜村",summary:"河西镇杜村西北，清代庙宇，晋城市第三批市保。"},
+{id:"chixiangzhenjieshipaifang",name:"赤祥贞节石牌坊",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"三甲镇",village:"赤祥村",summary:"三甲镇赤祥村中，清代庙宇，晋城市第三批市保。"},
+{id:"donggoucunchunqiuge",name:"东沟村春秋阁",tier:"市保",type:"楼阁",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"野川镇",village:"东沟村",summary:"野川镇东沟村北，清代楼阁，晋城市第三批市保。"},
+{id:"dongzhoucunxianshimiao",name:"东周村仙师庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"马村镇",village:"东周村",summary:"马村镇东周村西北，清代庙宇，晋城市第三批市保。"},
+{id:"jianningyizhi",name:"建宁遗址",tier:"市保",type:"遗址",eraTag:"旧石器时代至战国",era:"旧石器时代至战国",batch:"晋城市级（第三批）",town:"建宁乡",village:"建宁村",summary:"建宁乡建宁村南北侧台地，旧石器时代至战国遗址，晋城市第三批市保。"},
+{id:"shangmayoutangdimiao",name:"上马游汤帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"原村乡",village:"上马游村",summary:"原村乡上马游村南，清代庙宇，晋城市第三批市保。"},
+{id:"dafengzhuangyuhuangmiao",name:"大冯庄玉皇庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北城街街道",village:"大冯庄村",summary:"北城街街道大冯庄村中，清代庙宇，晋城市第三批市保。"},
+{id:"qijiayuanwenchangge",name:"企甲院文昌阁",tier:"市保",type:"楼阁",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北城街街道",village:"企甲院村",summary:"北城街街道企甲院村西，清代楼阁，晋城市第三批市保。"},
+{id:"dianshangguanshengmiao",name:"店上关圣庙",tier:"市保",type:"文庙",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"东城街街道",village:"店上村",summary:"东城街街道店上村中，清代文庙，晋城市第三批市保。"},
+{id:"qiaobeiyandimiao",name:"桥北炎帝庙",tier:"市保",type:"桥梁",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"桥北社区东北",summary:"南城街街道桥北社区东北，清代桥梁，晋城市第三批市保。"},
+{id:"xihanyuhuangmiao",name:"西韩玉皇庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北诗镇",village:"西韩村",summary:"北诗镇西韩村北，清代庙宇，晋城市第三批市保。"},
+{id:"zhangzhuangyuhuangmiao",name:"张庄玉皇庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"张庄村",summary:"南城街街道张庄村中，清代庙宇，晋城市第三批市保。"},
+{id:"goujiacunzushimiao",name:"苟家村祖师庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"建宁乡",village:"苟家村",summary:"建宁乡苟家村北，清代庙宇，晋城市第三批市保。"},
+{id:"sanjiabeiyandimiao",name:"三甲北炎帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"三甲镇",village:"三甲北村",summary:"三甲镇三甲北村村西，清代庙宇，晋城市第三批市保。"},
+{id:"kouzeguanyinmiao",name:"口则观音庙",tier:"市保",type:"道观",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"神农镇",village:"口则村",summary:"神农镇口则村中，清代道观，晋城市第三批市保。"},
+{id:"xuzhuangzushimiao",name:"许庄祖师庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北城街街道",village:"永录乡许庄村",summary:"北城街街道（原永录乡）许庄村村东，清代庙宇，晋城市第三批市保。"},
+{id:"majiazhuangyuhuangmiao",name:"马家庄玉皇庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"北城街街道",village:"永录乡马家庄村",summary:"北城街街道（原永录乡）马家庄村村北，清代庙宇，晋城市第三批市保。"},
+{id:"shiwangta",name:"市望塔",tier:"市保",type:"塔",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"寺庄镇",village:"市望村",summary:"寺庄镇市望村村东，清代塔，晋城市第三批市保。"},
+{id:"wangbaozushige",name:"王报祖师阁",tier:"市保",type:"楼阁",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"寺庄镇",village:"王报村",summary:"寺庄镇王报村村中，清代楼阁，晋城市第三批市保。"},
+{id:"gaoliangyandimiao",name:"高良炎帝庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"寺庄镇",village:"高良村",summary:"寺庄镇高良村北，清代庙宇，晋城市第三批市保。"},
+{id:"dongnanzhuangerxianmiao",name:"东南庄二仙庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"米山镇",village:"东南庄村",summary:"米山镇东南庄村中，清代庙宇，晋城市第三批市保。"},
+{id:"guocunxiangrugong",name:"郭村相如宫",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"米山镇",village:"郭村",summary:"米山镇郭村村中，清代庙宇，晋城市第三批市保。"},
+{id:"pucundongyuemiao",name:"朴村东岳庙",tier:"市保",type:"庙宇",eraTag:"清",era:"清代",batch:"晋城市级（第三批）",town:"南城街街道",village:"朴村",summary:"南城街街道朴村村中，清代庙宇，晋城市第三批市保。"}
+
 ];
 
 /* ---------- 一般不可移动文物（登记在册 1574 处中的代表） ---------- */
@@ -1385,10 +2302,17 @@ const GEN = [
 {id:"shishan",name:"什善关爷庙",tier:"一般",type:"庙宇",eraTag:"清",era:"清",batch:"一般不可移动文物（三普登记）",town:"寺庄镇",village:"什善村",summary:"一进院落约 683 平方米，倒座戏台与正殿相对，正殿三踩无昂。",intro:"什善关爷庙在寺庄镇什善村，坐北朝南，占地约 683 平方米。现存清代风格，中轴线上有倒座戏台、正殿，两侧为耳殿、配殿、妆楼。正殿面阔三间、进深五椽、单檐悬山，六檩前廊式，柱头斗栱三踩无昂。"},
 {id:"sizhuang",name:"寺庄关帝庙",tier:"一般",type:"庙宇",eraTag:"清",era:"清",batch:"一般不可移动文物（三普登记）",town:"寺庄镇",village:"寺庄村",summary:"坐东朝西约 220 平方米，仅存正殿与耳殿，清代风格。"},
 {id:"lianghuguan",name:"良户村关帝庙",tier:"一般",type:"庙宇",eraTag:"明",era:"明末清初",batch:"一般不可移动文物（三普登记）",town:"原村乡",village:"良户村",summary:"明末清初建筑，一进两院共 15 间，建筑面积约 350 平方米。",intro:"良户村关帝庙在原村乡良户村，坐北朝南，明末清初建筑，一进两院共 15 间，建筑面积约 350 平方米、占地约 800 平方米，整体风貌古朴。"},
-{id:"lianghudawang",name:"良户大王庙",tier:"一般",type:"庙宇",eraTag:"明",era:"明、清",batch:"一般不可移动文物（三普登记）",town:"原村乡",village:"良户村",summary:"两进院落格局完整，院门在东北角朝北，一进倒座戏台，二进为神庙并借高差成天然看台。",intro:"良户大王庙在原村乡良户村，现存两进院落，南北轴向，格局完整，院门位于东北角朝北。一进院落东西厢各三间对称布置，设倒座戏台；二进院落为神庙，与一进高差较大，形成天然看台。"}
+{id:"lianghudawang",name:"良户大王庙",tier:"市保",type:"庙宇",eraTag:"明",era:"明、清",batch:"晋城市级（第三批）",town:"原村乡",village:"良户村",summary:"两进院落格局完整，院门在东北角朝北，一进倒座戏台，二进为神庙并借高差成天然看台。",intro:"良户大王庙在原村乡良户村，现存两进院落，南北轴向，格局完整，院门位于东北角朝北。一进院落东西厢各三间对称布置，设倒座戏台；二进院落为神庙，与一进高差较大，形成天然看台。"}
 ];
 
 const ALL = [...SITES, ...PROV, ...CITY, ...GEN];
+/* 字段归一：省保以下多数条目没有别名等字段，直接进模板会渲染成 undefined */
+ALL.forEach(s=>{
+  if(!s.alias) s.alias = "无别名";
+  if(!s.era) s.era = s.eraTag || "年代待考";
+  if(!s.type) s.type = "古建筑";
+  if(!s.batch) s.batch = TIER_CN[s.tier] || "登记在册";
+});
 state.level = "全部";
 
 /* ---------- 覆盖：首页 ---------- */
@@ -1414,9 +2338,11 @@ viewHome = function(){
   if(state.page > pages) state.page = pages;
   const cur = list.slice((state.page-1)*PER, state.page*PER);
 
+  const thumb = s=>{ if(s.img) return s.img; const g=GAL[s.id]; return (g&&g.length)? IMG(g[0].t) : ""; };
   const card = s=>{
-    const ph = s.img
-      ? `<div class="ph"><img src="${s.img}" alt="${esc(s.name)}" loading="lazy"><span class="tier ${TIER_CLS[s.tier]}">${TIER_CN[s.tier]}</span><span class="era">${esc(s.eraTag)}</span></div>`
+    const src = thumb(s);
+    const ph = src
+      ? `<div class="ph"><img src="${src}" alt="${esc(s.name)}" loading="lazy"><span class="tier ${TIER_CLS[s.tier]}">${TIER_CN[s.tier]}</span><span class="era">${esc(s.eraTag)}</span></div>`
       : `<div class="ph nopic"><span class="tier ${TIER_CLS[s.tier]}">${TIER_CN[s.tier]}</span><span class="era">${esc(s.eraTag)}</span><span class="big">${esc(s.name)}</span><span class="nb">暂无图版 · 名录收录</span></div>`;
     return `<a class="card" href="#/site/${s.id}">${ph}
       <div class="bd">
@@ -1431,13 +2357,14 @@ viewHome = function(){
   <section class="hero">
     <span class="kicker">山 西 · 晋 城 · 高 平</span>
     <h1>高平古建<em>一点通</em></h1>
-    <p class="sub">把高平的四级文物装进一页：22 处国保、22 处省保、37 处市保，以及登记在册的 1574 处不可移动文物。位置、区划、导航、看点、碑拓、抖音现场影像，出门前查一遍。</p>
+    <p class="sub">把高平的四级文物装进一页：22 处国保、22 处省保、135 处市保（晋城市级 101、高平市级 34），以及登记在册的 1574 处不可移动文物。位置、区划、导航、看点、碑拓、抖音现场影像，出门前查一遍。</p>
     <div class="stats">
       <div><b>22</b><span>国保单位</span></div>
       <div><b>22</b><span>省保单位</span></div>
-      <div><b>37</b><span>市保单位</span></div>
-      <div><b>1574</b><span>不可移动文物</span></div>
+      <div><b>135</b><span>市保单位</span></div>
+      <div><b>185</b><span>本站收录</span></div>
     </div>
+    <p class="ledger">收录口径：国保 22 + 省保 22 + 市保 135（晋城市级 101／109、高平市级 34／35）+ 一般不可移动文物代表 6 处 = 185 处。尚缺晋城市级第一批 8 处、高平市级 1 处——这几处公开名录只列名称、未见逐处地址，故未编造位置，待官方名录补全后再录。另有未定级不可移动文物约 1380 处（三普登记，无逐处公开名录），本站只收代表条目，可按乡镇续补。</p>
     <div class="searchbar">
       <span class="ico">🔍</span>
       <input id="q" type="search" placeholder="搜古建名、乡镇、村名或关键词，如：崇明寺 / 河西镇 / 壁画 / 元代" value="${esc(state.q)}">
@@ -1493,9 +2420,10 @@ viewSite = function(id){
   if(i<0){ location.hash="#/"; return; }
   const s = ALL[i];
   const prev = ALL[i-1], next = ALL[i+1];
-  const rubs = (s.rubbings||[]).map(k=>`<a href="#/rub">📜 碑拓参考：${esc(RUBBINGS[k].t)}</a>`).join("");
-  const hero = s.img
-    ? `<div class="d-hero"><img src="${s.img}" alt="${esc(s.name)}"><div class="ov"></div><div class="txt">
+  const rubs = (s.rubbings||[]).map(k=>`<a href="#/rub/${k}">📜 碑拓参考：${esc(RUBBINGS[k].t)}</a>`).join("");
+  const heroSrc = s.img || ((GAL[s.id]&&GAL[s.id].length)? IMG(GAL[s.id][0].t) : "");
+  const hero = heroSrc
+    ? `<div class="d-hero"><img src="${heroSrc}" alt="${esc(s.name)}"><div class="ov"></div><div class="txt">
         <div class="tags"><span>${TIER_CN[s.tier]} ${esc(s.batch)}</span><span>${esc(s.type)}</span><span>${esc(s.eraTag)}</span></div>
         <h1>${esc(s.name)}</h1><p>${esc(s.alias)}｜${esc(s.town)} ${esc(s.village)}</p></div></div>`
     : `<div class="d-hero nopic"><div class="ov"></div><div class="txt">
@@ -1522,6 +2450,9 @@ viewSite = function(id){
     <div class="crumb"><a href="#/">古建图谱</a> ／ ${esc(s.town)} · ${esc(s.village)} ／ <span>${esc(s.name)}</span></div>
     ${hero}
     <div class="tierline"><span>${TIER_CN[s.tier]}</span><span>${esc(s.batch)}</span><span>${esc(s.era)}</span><span>${esc(s.type)}</span></div>
+    ${audioBlock(s)}
+    ${struct3D(s)}
+    ${galleryBlock(s)}
 
     <div class="d-layout">
       <div>
@@ -1529,7 +2460,13 @@ viewSite = function(id){
           <h2><span class="dot"></span>建筑与看点<small>${esc(s.summary)}</small></h2>
           ${s.intro?`<p style="margin:0 0 16px;color:var(--ink-2);font-size:14px">${esc(s.intro)}</p>`:""}
           ${s.highlights?`<ul class="hl">${s.highlights.map((h,n)=>`<li><i>${n+1}</i><span>${esc(h)}</span></li>`).join("")}</ul>`:""}
-          ${(!s.intro && !s.highlights)?`<p style="margin:0;color:var(--ink-2);font-size:13.5px;line-height:1.85">该处登记为${TIER_CN[s.tier]}（${esc(s.batch)}），现存${esc(s.era)}建筑，位于${esc(s.town)}${esc(s.village)}。此级文物多由村委或文管员日常看管，具体形制、开门情况请到现场辨认与问询；本页仅做名录定位，不作细节描述。</p>`:""}
+          ${(!s.intro && !s.highlights)?`
+            <ul class="hl">
+              <li><i>1</i><span>名录：${TIER_CN[s.tier]}（${esc(s.batch)}），${esc(s.type)}，年代 ${esc(s.era)}。</span></li>
+              <li><i>2</i><span>位置：${esc(s.town)}${esc(s.village)}。到村后按庙名/院名问路，这类点位多在主街、村口高台或坡上。</span></li>
+              <li><i>3</i><span>${esc(SEE_TIP(s))}</span></li>
+            </ul>
+            <p class="note">此级文物由村委或文管员日常看管，开放不固定；本页只做名录、定位与到达，形制细节以现场和市文物部门档案为准。</p>`:""}
         </div>
 
         <div class="panel">
@@ -1588,10 +2525,117 @@ viewSite = function(id){
       setTimeout(()=>{ const b=$("#copyAddr"); if(b) b.textContent="复制地址"; },1600);
     }).catch(()=>{ alert(txt); });
   };
+  bindMedia(s);
 };
 
 /* ---------- 知识补充：文物分级 ---------- */
-KNOW.push({tag:"分级", t:"国保、省保、市保、一般不可移动文物", p:"<em>全国重点文物保护单位</em>由国务院公布，<em>省级</em>由省政府公布，<em>市（县）级</em>由市政府公布，未列入前三级的登记在册者统称<em>一般不可移动文物</em>。<br>高平现有国保 22 处、省保 22 处、市保 37 处（含高平市级 23 处、晋城市级 14 处），而登记在册的不可移动文物多达 1574 处——换句话说，你在村口遇到的十座庙，九座可能连“市保”都不是，但一样是几百年的木构。"});
+KNOW.push({tag:"分级", t:"国保、省保、市保、一般不可移动文物", p:"<em>全国重点文物保护单位</em>由国务院公布，<em>省级</em>由省政府公布，<em>市（县）级</em>由市政府公布，未列入前三级的登记在册者统称<em>一般不可移动文物</em>。<br>高平现有国保 22 处、省保 22 处、市保 144 处（晋城市级 109、高平市级 35），本站已收录 135 处；而登记在册的不可移动文物多达 1574 处——换句话说，你在村口遇到的十座庙，九座可能连“市保”都不是，但一样是几百年的木构。"});
+
+
+/* ---------- 媒体：语音讲解 + 实景图集 ---------- */
+var _aud=null;
+function stopAudio(){ if(_aud){ try{_aud.pause();}catch(e){} } }
+const fmtT = t => { if(!isFinite(t)||t<0) t=0; const m=Math.floor(t/60), s=Math.floor(t%60); return m+":"+String(s).padStart(2,"0"); };
+
+function audioBlock(s){
+  if(!AU[s.id]) return "";
+  return `<div class="alist" id="alist">
+    <button class="pbtn" id="audPlay" aria-label="播放语音讲解">▶</button>
+    <div class="body">
+      <div class="ttl"><b>语音讲解 · AI 合成</b><span id="audState">准备中…</span></div>
+      <div class="bar" id="audBar"><i id="audFill"></i></div>
+      <div class="tm"><span id="audCur">0:00</span><span id="audDur">--:--</span></div>
+    </div>
+  </div>`;
+}
+
+function galleryBlock(s){
+  const list = GAL[s.id]||[];
+  if(!list.length){
+    if(s.tier==="省保") return `<div class="panel"><h2><span class="dot"></span>实景图集<small>暂无</small></h2>
+      <p class="galnote">该处目前尚未在市政府网专题中收录实景照片，图集暂缺；现场可拍的部位见上文“到现场看什么”。</p></div>`;
+    return `<div class="panel">
+      <h2><span class="dot"></span>实景图集<small>待补</small></h2>
+      <p class="galnote">本站图库尚未收录这处点位的实景照片，也不用示意图顶替。想看现场长什么样，用下面的检索入口，以到访者拍到的保护标志碑、庙门与正殿为准。</p>
+      <div class="navbtns">
+        <a class="primary" href="https://image.baidu.com/search/index?tn=baiduimage&word=${encodeURIComponent(s.name+' 高平')}" target="_blank" rel="noopener">🖼 百度图片看实景</a>
+        <a href="https://www.douyin.com/search/${encodeURIComponent(s.name+' 高平')}" target="_blank" rel="noopener">抖音视频</a>
+      </div>
+    </div>`;
+  }
+  return `<div class="panel">
+    <h2><span class="dot"></span>实景图集<small>${list.length} 张 · 点图放大</small></h2>
+    <div class="gal">${list.map((g,i)=>`<button class="g" data-i="${i}" aria-label="查看第 ${i+1} 张">
+      <img src="${IMG(g.t)}" alt="${esc(s.name)}实景图 ${i+1}" loading="lazy">
+      <span class="n">${i+1}/${list.length}</span>
+      ${g.c?`<span class="cap">${esc(g.c)}</span>`:""}
+    </button>`).join("")}</div>
+    <p class="galnote">图源：高平市人民政府网（“文旅高平”供稿）专题文章，按原文章节顺序排列；点图放大，左右翻看。</p>
+  </div>`;
+}
+
+function bindMedia(s){
+  const btn=$("#audPlay");
+  if(btn && AU[s.id]){
+    const bar=$("#audBar"), fill=$("#audFill"), cur=$("#audCur"), dur=$("#audDur"), st=$("#audState");
+    const a=new Audio(); _aud=a; a.preload="metadata"; a.src=IMG(AU[s.id]);
+    a.addEventListener("loadedmetadata",()=>{ dur.textContent=fmtT(a.duration); st.textContent="约 "+Math.round(a.duration)+" 秒"; });
+    a.addEventListener("timeupdate",()=>{ if(a.duration){ fill.style.width=(a.currentTime/a.duration*100)+"%"; } cur.textContent=fmtT(a.currentTime); });
+    a.addEventListener("ended",()=>{ btn.textContent="▶"; st.textContent="已播完"; fill.style.width="0"; cur.textContent="0:00"; a.currentTime=0; });
+    a.addEventListener("error",()=>{ st.textContent="音频加载失败"; btn.disabled=true; });
+    btn.onclick=()=>{
+      if(a.paused){
+        a.play().then(()=>{ btn.textContent="❚❚"; st.textContent="讲解中"; })
+                 .catch(()=>{ st.textContent="网络不稳，再点一次"; });
+      }else{ a.pause(); btn.textContent="▶"; st.textContent="已暂停"; }
+    };
+    bar.onclick=e=>{ const r=bar.getBoundingClientRect(); const p=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width)); if(a.duration) a.currentTime=p*a.duration; };
+  }
+  document.querySelectorAll(".gal .g").forEach(b=>{ b.onclick=()=>openLB(s, +b.dataset.i); });
+  const himg=document.querySelector(".d-hero img");
+  if(himg && (GAL[s.id]||[]).length) himg.onclick=()=>openLB(s,0);
+}
+
+/* ---------- 灯箱 ---------- */
+var _lbSite=null, _lbIdx=0;
+function ensureLB(){
+  if($("#lb")) return;
+  const d=document.createElement("div");
+  d.className="lb"; d.id="lb";
+  d.innerHTML=`<div class="top"><b id="lbName"></b><span id="lbCnt"></span><button class="x" id="lbX" aria-label="关闭">✕</button></div>
+    <div class="stage"><img id="lbImg" alt="古建实景大图"></div>
+    <button class="nav prev" id="lbPrev" aria-label="上一张">‹</button>
+    <button class="nav next" id="lbNext" aria-label="下一张">›</button>
+    <div class="bot"><div class="cap" id="lbCap"></div><div>第 <span id="lbIdx">1</span> / <span id="lbTot">1</span> 张 · 图源：高平市政府网「高平国保系列」</div></div>`;
+  document.body.appendChild(d);
+  d.querySelector("#lbX").onclick=closeLB;
+  d.querySelector("#lbPrev").onclick=e=>{ e.stopPropagation(); stepLB(-1); };
+  d.querySelector("#lbNext").onclick=e=>{ e.stopPropagation(); stepLB(1); };
+  d.addEventListener("click",e=>{ if(e.target===d || e.target.id==="lbImg") closeLB(); });
+  let sx=0, sy=0;
+  d.addEventListener("touchstart",e=>{ sx=e.touches[0].clientX; sy=e.touches[0].clientY; },{passive:true});
+  d.addEventListener("touchend",e=>{ const dx=e.changedTouches[0].clientX-sx, dy=e.changedTouches[0].clientY-sy;
+    if(Math.abs(dx)>45 && Math.abs(dx)>Math.abs(dy)) stepLB(dx>0?-1:1); },{passive:true});
+}
+function openLB(s,i){ ensureLB(); _lbSite=s; _lbIdx=i; drawLB(); $("#lb").classList.add("on"); document.body.style.overflow="hidden"; }
+function closeLB(){ const l=$("#lb"); if(l) l.classList.remove("on"); document.body.style.overflow=""; }
+function stepLB(d){ const list=(GAL[_lbSite.id]||[]); if(!list.length) return; _lbIdx=(_lbIdx+d+list.length)%list.length; drawLB(); }
+function drawLB(){
+  const list=(GAL[_lbSite.id]||[]), g=list[_lbIdx];
+  if(!g) return;
+  $("#lbImg").src=IMG(g.t);
+  $("#lbName").textContent=_lbSite.name;
+  $("#lbCnt").textContent=list.length+" 张";
+  $("#lbCap").textContent=g.c||"";
+  $("#lbIdx").textContent=_lbIdx+1;
+  $("#lbTot").textContent=list.length;
+}
+document.addEventListener("keydown",e=>{
+  const l=$("#lb"); if(!l||!l.classList.contains("on")) return;
+  if(e.key==="Escape") closeLB();
+  if(e.key==="ArrowLeft") stepLB(-1);
+  if(e.key==="ArrowRight") stepLB(1);
+});
 
 /* ================= 拍照识古建 ================= */
 const SHOT_REF_RAW = [{"id":"jishi","name":"姬氏民居","tok":"F1ZkbC7b5oMtt2x97GTc237snud","dh":"b93199a185249453c06989c9669a06988698869c263c2618069e80e80387124f","ah":"7fff010125253f3e","c":"7d80718c918a8e928bacb2ab524f485e584e60594f6c685d68645d7d776f817a708a8379525049848173959080898676"},{"id":"jiannan","name":"建南济渎庙","tok":"WBLUbOHaao5HxRxUDvvcf3hrnSh","dh":"4001400140014e016fdc46981d282d61c96d894d067906741c6d783520f341f3","ah":"7fffff63ffff0000","c":"199fe828a6e935a8eb38a3e6778e9082868b7c7b7f809aaf81786e8b847f8b85837d787628292b2f30303334362a2a29"},{"id":"chongming","name":"崇明寺","tok":"RhWYbx86JojqLAx99wzcZLGSnxh","dh":"5e4f7f2d1d2d07d913631327c39cf2b1b365bb731b1b6d5b60f060f3145f095b","ah":"ffffff0000001800","c":"edfefeedfefee8fcfed4e8fe787f896b727b6e7681818a94574b42493a37473733544941716f67908d82918e81747167"},{"id":"kaihua","name":"开化寺","tok":"OpAJbJH8eodyl9x1IvlcBGglnLh","dh":"40f546fd26fd5bed489c60ff703f62536da72dad8b9f0376613541f81131847f","ah":"ffff1c000000387d","c":"d4d7d3f6f7f4f6faf9d7dfdc383a2d6a6054857f706267523d33235b43284534202d24167e6e50ad99718e8163625a46"},{"id":"youxian","name":"游仙寺","tok":"Cf4wb0aNqoWxgUxln5Rc6StcnmV","dh":"942c8aaf8967901f90db980df386b6f3d6d366d766db90cd4438405862596333","ah":"7e7e4c0000001c3f","c":"6e6661d6d7d7f7f9fa6563605a4d45493f3a6d67623c372f4d3c3060493654372943362d5b4940766b5b7f7164655e58"},{"id":"dinglin","name":"定林寺","tok":"Z1GebddcToGzJpxdPm7cmVxEnbb","dh":"e171e1716071e0e0a164e069c1f96f91643373a37b9b5b17cd32dce2713e731f","ah":"bb39190100063efe","c":"456849bccbc099ab9d7793822e432e656d5b57634e4d655146474642434f615149635e58908787a19c9eb3a7a0807c80"},{"id":"xilimen","name":"西李门二仙庙","tok":"D8dhb3nrjokD7kxN45scHHH0nmd","dh":"7fff7fff7fff3fffcdf7651df038b0e4b86c2d4f294f08cc08ee00bf01ff01bf","ah":"ffffff0140001e1f","c":"a0d7fe9fd7fe7ab7fe4f90fe63798953647356687c6082b3433f462b293b3b3947383940152948747c92a8a3a96f6f74"},{"id":"zhongping","name":"中坪二仙宫","tok":"OzTSbgBD2olM1kxGw2GcZ3Qhnue","dh":"a3e7e3dbc35b0d6b269322b38b27cb25da24d324932613322723f687cce25d60","ah":"3f1a03020000e6ff","c":"15200a6d80848191a3676d5b19230e43332554363165574a332d1a4d2f2d442e34544246b69e859c8779867e7c867e7b"},{"id":"erlang","name":"二郎庙","tok":"Ntxsb414JoCqYLx93fkcifMAnIc","dh":"d69cd694c96cc0968dce1d4f1d47155737237b0970c1796719631c630e271b25","ah":"00007e7f03137f7f","c":"261c132f22172e2216251c117e7b748d9ea67693a1727975625c476f6b5c7f74628f7b61797875a29c99a29c969d938b"},{"id":"qingmeng","name":"清梦观","tok":"Kfnibg0fko0ZpcxT9tVck0JjnUe","dh":"7fc177817f817b217dc14c936f9737c51bef8cd975d2717273b3e3b8cbfe9aff","ah":"ffffffe60090d000","c":"9ec6fe9fcbfea1ccfeacd2feabc5e69aa8b994a5bd7e95af86796a826c5c56494327252899886f908171504e4e21242a"},{"id":"guzhongmiao","name":"古中庙","tok":"U2SDbTopXoIrAvxSAVmcmfhonxc","dh":"47dd1d9f9b1f826e8032593279367733d133d233da1fe44fe44fc08940f962dd","ah":"7c3c0000828e9fff","c":"445866799fc9759ac15a6e444a49344d39315b43395c5e3b7e726069584eb59881a38f769e9385b5a897ebd6b8d2c0a8"},{"id":"yangtou","name":"羊头山石窟","tok":"GlEvb1GjCoLIbbxP9CdcHu3ZnTg","dh":"42d300c70396276166cf6e4d5c7d186598c8d8e092b112ba6719a19d299e4cde","ah":"f878e609011ffefc","c":"c1c9ccf8f7f3c1ae96a48d739c9b8e958168b39d7eb39f867a6d5baa8f71bda582b29b7fb7a28fddc7abd6bb989f8a73"},{"id":"sanwang","name":"三王村三嵕庙","tok":"QqXTbJzLtosbPvxb3NgcdEy5nmh","dh":"03fe000701f705fb01fb0073030e8e8c44993735bb6702ff04bf0eff0b3f2f1f","ah":"7e7e7e7e00000000","c":"abaaabfefefefdfdfe9e9fa2a19f9de0dfdedfdedc918e8d4a3e37554b4453483f4b3c3364626276706e6f696554524f"},{"id":"jiaxiang","name":"高平嘉祥寺","tok":"OX04b1kAhoTCqMx9a47cxW4NnLb","dh":"85fc8dcc896e89ef19e319331e830c8f894f456d48e549b758f538f179613861","ah":"3c7e5f42241a5803","c":"464850799fc579a4ca54606f6569737d7c7d7f879068768753423e7365586e635b5f4c4b4f5157565c5f50575b5b5e66"},{"id":"dazhou","name":"大周村古寺庙建筑群","tok":"Uy88bcmlvoaxVdxrYWicYZscnJf","dh":"479d27cd992519e512d318735b26269b36db255f8ccf09ef206f22b744b348dd","ah":"ffff420000783c38","c":"e0e8efe0eaebd5e3e7e6f6fe59595159554c574f4a61635e635f4c7d77667a7366544d3d6e6b5ba9a9a3a9a7a17a6f5d"},{"id":"dongfeng","name":"董峰万寿宫","tok":"KiuDbkXCXoFAB3xBxdscR9yrnqf","dh":"31e598754e19779138e57cc53ae53b257b6579677d2634b109d7c6add28d31cf","ah":"ffc7c3c3e3f33800","c":"799dd05b6e8c58739a608ed1a49f9a68534067574ca0a3abc9ad89a37c60967560c9b299775c43896f568268506e533d"},{"id":"xianweng","name":"仙翁庙","tok":"DPmnbWnJ1o1nQ0xS88ocDPqtnHc","dh":"b346b4ce6c6c68e8ccfc99b4c8b6d86ed42ed419d511c40bc016f01e601fe05e","ah":"00001c9ebf9f9fde","c":"453f2b3e3b284343392730395f6347977848b1a089416281867b54907e4fc8bea3a0afc3937b5390744bcbac86af9484"},{"id":"shimo","name":"石末宣圣庙","tok":"PYzJbxS3UoNK6dxmESgcq1jBnjb","dh":"50fd707f73ff63fd659f31fb1d4f8f4e6dc9b557c15d81669132017300bf021f","ah":"ffffff7e00000000","c":"fdfefefefefefefefeecf4fca7abade2e3e5d8dcde9a9ea22c25214c433e5246423d332d383332625c566d645e4e4743"},{"id":"lianghu","name":"良户玉虚观","tok":"HvyIbKcqnondVfxXZfocYAejnpd","dh":"cbfb4f994f138943823f9335bcb9b4db971633262c94978c172769a13ba3795f","ah":"3e3e1c000020ffff","c":"303b3f7b8dbb7d8ebb6172983a39375952545b55564d4e536157555f5350524541564e4bbdb6b4cfc9c8dad1cfc7c0bd"},{"id":"nanzhuang","name":"南庄玉皇庙","tok":"MElIb5u1sotUHmxMxmdcFYJEnvb","dh":"e018a018c218e83c2578aff83dd80d49774e754af333673caf1fe71f66138f59","ah":"3d3df8e080c8ecff","c":"4b6370749ac370a1df4b6e867e8ca0677081454e5a3742448e796e4e4747574c4a3d3434a49e9a8283849e9c96737a7f"},{"id":"qinghua","name":"团东清化寺","tok":"RqwkbTWCloSonMxDCyIcskMgn9c","dh":"e4006401e800e800d80ccf1977f31aa7494e6b494b29db0a9967e966ff67e7ed","ah":"ffffffc2008018f0","c":"01abfe00adfe28c0fe6fcffe3b8cb635789e3e7b9e5d92b55a585d54494a544a4d564e4d77777c777379716f7551525a"},{"id":"tiefo","name":"高平铁佛寺","tok":"N3wmbfsCSo6aQkxPymrcO9Gknqe","dh":"c1ccc98ac9338125a895a395098d239d371d773c4535c134c334711d494912cd","ah":"060f1f773f3d1f1e","c":"1005051c140d534330604e3e38281f70553d8662456c513c3b322f7d583f9364466d4e39161822513e34815c3f634833"},{"id":"rub_full","name":"开化寺功德记碑（原石）","tok":"CRH4b9aJIoHuaNxMbFmcEMfYnWg","dh":"c678e344e148e330eb30eb78e238ee64c27ce638ea34eb74eeace67ce6787cf4","ah":"9d9b8181818180f9","c":"a5a19b95928c9a95909f9c979f9b978f8b88928e8b9a96929d9a968d89868e8a88898681aca7a39c9995908c89888580"},{"id":"rub_part","name":"开化寺禅院碑（拓片局部）","tok":"HfXxb0HFdo7K99xZWM1czLjnnQe","dh":"86b016b854b173b1b6b119b94bb1cba1c661f621f661f67376e136c155c1f5a1","ah":"e90101030303c3c3","c":"9e9488a3998e958e81aea69b837d758c847d8a817ab7b1a784807a857f798e8781cac6bd9d989397918b9b938ad5d1c7"},{"id":"rub_song","name":"开化寺禅院碑（整幅拓片）","tok":"HYrNbwVEfoq6tbx2q8yc0i2Xntd","dh":"97aac734d9209992993a91669156115699dab158e1d863b261b293349b1d42db","ah":"ffff0000000000ff","c":"94857c94867c90857d988b803c4652535b654b57674e535d363e4b4a515b3a45533d424b8781868c8f97858a94858289"}];
@@ -1730,7 +2774,8 @@ function viewShot(){
       ${ranked.map((o,i)=>{
         const pct=Math.round(o.s*100);
         const isRub = o.r.id.indexOf("rub")===0;
-        const href = isRub ? "#/rub" : "#/site/"+o.r.id;
+        const rk = isRub ? Object.keys(RUBBINGS).find(kk=>RUBBINGS[kk].img.indexOf(o.r.tok)>=0) : null;
+        const href = isRub ? (rk? "#/rub/"+rk : "#/rub") : "#/site/"+o.r.id;
         return `<a class="resitem" href="${href}">
           <img src="${IMG(o.r.tok)}" alt="${esc(o.r.name)}" loading="lazy">
           <div class="m">
@@ -1764,5 +2809,932 @@ render = function(){
 };
 
 render();</script>
+
+<!-- ===== 古建知识 · 图解增强版 ===== -->
+<style>
+.kfig{background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin:16px 0 10px;box-shadow:var(--shadow);overflow:hidden;max-width:800px}
+.kfig svg{display:block;width:100%;height:auto}
+.kfig figcaption{font-size:12.5px;color:var(--ink-3);line-height:1.7;margin-top:10px;padding-top:9px;border-top:1px dashed var(--line)}
+.kfig figcaption b{color:var(--ink-2);font-weight:600}
+.kfig text{font-family:var(--sans);font-size:11px;fill:#6b6257}
+.kfig text.b{fill:var(--ink);font-size:12px;font-weight:600}
+.kfig text.r{fill:var(--red);font-size:11px}
+.kfig text.g{fill:var(--green);font-size:11px}
+.kfig text.s{font-size:10px;fill:#8a8175}
+/* ================= 古建知识 · 实景对照 ================= */
+.kreal{margin:14px 0 12px;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:13px 14px 15px;max-width:800px;box-shadow:var(--shadow)}
+.kreal>.kh{font-family:var(--serif);font-size:15px;margin:0 0 3px;letter-spacing:.04em}
+.kreal>.ks{font-size:12px;color:var(--ink-3);margin:0 0 10px;line-height:1.7}
+.kri{margin:0 0 13px}
+.kri:last-child{margin-bottom:0}
+.kri img{width:100%;height:auto;display:block;border-radius:10px;background:#e8e2d6}
+.kri img.wide{aspect-ratio:16/9;object-fit:cover;object-position:50% 44%}
+.kri figcaption{font-size:12.5px;color:var(--ink-2);line-height:1.85;margin-top:8px}
+.kri figcaption b{color:var(--ink);font-weight:600}
+.kri .tag{display:inline-block;font-size:11px;color:#8a6c3c;background:#f6ecda;border:1px solid #e3d3b3;border-radius:6px;padding:1px 6px;margin-right:6px;vertical-align:1px}
+.kri .src{display:block;font-size:11px;color:var(--ink-3);margin-top:3px}
+details.kdia{margin:0 0 12px;border:1px dashed var(--line);border-radius:12px;padding:9px 13px;max-width:800px;background:rgba(120,90,50,.035)}
+details.kdia>summary{cursor:pointer;font-size:12.5px;color:var(--ink-2);list-style:none;outline:none}
+details.kdia>summary::-webkit-details-marker{display:none}
+details.kdia>summary::before{content:"▸ ";color:var(--red)}
+details.kdia[open]>summary::before{content:"▾ "}
+details.kdia .kfig{margin:10px 0 2px;box-shadow:none}
+@media (max-width:640px){
+  .kreal{padding:11px 11px 13px;border-radius:12px}
+  .kri figcaption{font-size:12px;line-height:1.8}
+}
+.kchap{margin-top:40px}
+.kchap>h2{font-family:var(--serif);font-size:22px;margin:0 0 4px;letter-spacing:.06em}
+.kchap>h2 i{font-style:normal;color:var(--red);font-size:15px;margin-right:8px}
+.kchap>.lead{margin:0 0 18px;color:var(--ink-2);font-size:14px;max-width:860px}
+.kstep{display:flex;gap:10px;font-size:13.5px;color:var(--ink-2);line-height:1.8;margin:6px 0}
+.kstep b{color:var(--ink);font-weight:600;flex:0 0 auto;white-space:nowrap}
+.ktoc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin:18px 0 6px}
+.ktoc a{display:block;background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13.5px;color:var(--ink-2);transition:.15s}
+.ktoc a:hover{border-color:var(--gold);color:var(--ink)}
+.ktoc a b{display:block;font-family:var(--serif);font-size:15px;color:var(--ink);margin-bottom:2px}
+.ktoc a span{color:var(--ink-3);font-size:12px}
+.ktab{width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;background:var(--paper-2)}
+.ktab th,.ktab td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.ktab th{background:#f1ead9;font-weight:600;color:var(--ink);font-size:12.5px;white-space:nowrap}
+.ktab td b{color:var(--red);font-weight:500}
+.list-num li{display:block;position:relative;padding-left:38px;grid-template-columns:none}
+.list-num li::before{position:absolute;left:0;top:4px;margin:0;display:grid;place-items:center}
+.kcard .list-num{gap:14px;display:grid}
+.kscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){
+  .kfig{padding:10px 10px 9px;border-radius:12px}
+  .kfig figcaption{font-size:12px}
+  .kchap>h2{font-size:19px}
+  .kchap>h2 i{font-size:13px}
+  .kchap{margin-top:30px}
+  .ktab th,.ktab td{padding:6px 7px;font-size:12px}
+}
+</style>
+
+<!-- ===== 古建知识 · 第五章至附录 ===== -->
+<script>
+const KB = `
+    <!-- ============ 五 壁画彩塑 ============ -->
+    <div class="kchap" id="k5">
+      <h2><i>五</i>壁画与彩塑：殿内的另一个世界</h2>
+      <p class="lead">木构讲等级，壁画讲信仰。<b>壁画</b>是画在墙上的，先看它在一面墙的哪个位置，就知道它在讲什么；<b>彩塑</b>是立起来的画，看骨架、看衣纹、看眼神。晋东南的村子把宋、元、明三代的墙和泥都留住了。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 壁画看笔，彩塑看脸和衣</p>
+        <p class="ks">壁画看线、看界画、看故事；彩塑看面相、看衣纹、看彩。</p>
+        <figure class="kri">
+          <img class="wide" src="${IMG("Ls7HbZbNZo9dOpx0qL2cI8xWneg")}" alt="开化寺大雄宝殿壁画" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋</span><b>开化寺大雄宝殿壁画（取画面中段）。</b>这是国内现存面积最大的宋代寺观壁画之一。看三处：人物衣纹的用笔（细劲连绵的游丝描）、界画里的楼阁栏杆（画得能数清构件）、以及分层铺开的经变故事——一面墙就是一部经。</figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("Z7lTbMUUyodkXmxodricvkpinFf")}" alt="铁佛寺殿内彩塑。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">明</span><b>铁佛寺殿内彩塑。</b>二十四诸天环列两侧，正中是主尊。看脸：眉骨高、眼神下垂，胡须一根根塑出来；看衣：甲胄与飘带都是先塑后彩，不是画上去的。明代彩塑那股硬朗劲儿，就在这些转折上。<span class="src">图源：人民网山西公开报道</span></figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 320" role="img" aria-label="殿内壁画分区示意">
+          <rect x="0" y="0" width="620" height="320" fill="#fffdf8"/>
+          <!-- 平面展开：四面墙 -->
+          <rect x="60" y="70" width="500" height="180" fill="#f6efe0" stroke="#6b6257"/>
+          <!-- 正壁 -->
+          <rect x="230" y="70" width="160" height="180" fill="#e9d9b8" stroke="#6b6257"/>
+          <circle cx="310" cy="150" r="34" fill="#dcc9a4" stroke="#6b6257"/>
+          <circle cx="310" cy="150" r="22" fill="none" stroke="#b08a4a" stroke-dasharray="3 3"/>
+          <text class="b" x="310" y="154" text-anchor="middle">主尊</text>
+          <!-- 东西壁 -->
+          <text class="b" x="146" y="140" text-anchor="middle">西壁</text>
+          <text class="s" x="146" y="160" text-anchor="middle">经变 / 佛传</text>
+          <text class="b" x="474" y="140" text-anchor="middle">东壁</text>
+          <text class="s" x="474" y="160" text-anchor="middle">经变 / 佛传</text>
+          <!-- 题记 -->
+          <rect x="396" y="196" width="92" height="16" fill="#a8331f" opacity=".18" stroke="#a8331f"/>
+          <text class="r" x="442" y="208" text-anchor="middle">题记·画工姓名</text>
+          <!-- 供养人 -->
+          <g fill="#8a8175">
+            <circle cx="112" cy="216" r="4"/><circle cx="130" cy="216" r="4"/><circle cx="148" cy="216" r="4"/><circle cx="166" cy="216" r="4"/>
+          </g>
+          <text class="s" x="140" y="236" text-anchor="middle">供养人像（出资者）</text>
+          <!-- 山墙 -->
+          <text class="b" x="310" y="58" text-anchor="middle">山墙 / 两梢间：常为补绘、重绘，年代可能晚于主壁</text>
+          <text class="s" x="310" y="276" text-anchor="middle">四面墙展开示意：正壁主尊 → 两壁经变 → 山墙补绘 → 门两侧供养人</text>
+          <text class="s" x="310" y="298" text-anchor="middle">题记多在壁角或门楣上方，写着年号、施主、画工——碑之外的第二份档案</text>
+        </svg>
+        <figcaption><b>图 11 · 一面墙上的秩序。</b>殿内壁画有固定格局：<b>正壁</b>（佛坛背后）画主尊与背光，<b>东西两壁</b>画经变或佛传故事，<b>山墙与梢间</b>常是后代补绘，<b>门两侧</b>画供养人，<b>壁角</b>留题记。<b>现场对照</b>：先找到题记（往往在右下角或门楣），读年号和画工姓名，再看画风是否与题记年代一致——不一致就说明这面墙被重绘过。</figcaption>
+      </figure>
+      </details>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <h3><span>方法</span>壁画三看</h3>
+          <div class="kstep"><b>1 看位置</b><span>正壁主尊、两壁经变、山墙补绘——位置决定内容，也决定年代。</span></div>
+          <div class="kstep"><b>2 看题记</b><span>年号＋施主＋画工姓名，是最硬的证据。开化寺大雄宝殿壁画题记写明“绍圣三年（1096）画工郭发”，88.68 ㎡，被称为“壁画界的清明上河图”。</span></div>
+          <div class="kstep"><b>3 看世俗</b><span>别只看佛。看市井、农具、酒肆、服饰、建筑——宋人的生活史全在边角。开化寺的“善友太子本生”里就有完整的市集与酒坊。</span></div>
+        </div>
+        <div class="kcard">
+          <h3><span>彩塑</span>铁线塑与二十四诸天</h3>
+          <p>铁佛寺一间 72 ㎡ 的殿里挤着<b>二十四诸天</b>，用铁丝做骨架，撑起冲天发丝、翻飞飘带与铠甲纹饰，故称<em>铁线塑</em>。红发怒目与温婉女相并置，一动一静，是明代民间造像最生猛的一路。</p>
+          <p>看彩塑三步：<em>先看骨架</em>（身形比例是否自然）→ <em>再看衣纹</em>（贴体还是层叠）→ <em>最后看眼神与手</em>（手姿定身份，眼神定水平）。明代民间塑像常有“身体僵、衣纹活、眼神狠”的特点。</p>
+        </div>
+      </div>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 300" role="img" aria-label="彩塑比例与观察要点示意">
+          <rect x="0" y="0" width="620" height="300" fill="#fffdf8"/>
+          <!-- 头身比标尺 -->
+          <line x1="96" y1="56" x2="96" y2="272" stroke="#c9bda6"/>
+          <g stroke="#c9bda6">
+            <line x1="88" y1="56" x2="104" y2="56"/><line x1="88" y1="86" x2="104" y2="86"/>
+            <line x1="88" y1="116" x2="104" y2="116"/><line x1="88" y1="146" x2="104" y2="146"/>
+            <line x1="88" y1="176" x2="104" y2="176"/><line x1="88" y1="206" x2="104" y2="206"/>
+            <line x1="88" y1="236" x2="104" y2="236"/><line x1="88" y1="272" x2="104" y2="272"/>
+          </g>
+          <text class="s" x="80" y="60" text-anchor="end">1 头高</text>
+          <text class="b" x="80" y="170" text-anchor="end">七个头高</text>
+          <text class="s" x="80" y="188" text-anchor="end">比例先看这里</text>
+          <!-- 塑像 -->
+          <ellipse cx="330" cy="262" rx="72" ry="14" fill="#e0d5bd" stroke="#6b6257"/>
+          <path d="M300 96 q30 -13 60 0 l8 156 l-76 0 z" fill="#e9d9b8" stroke="#6b6257"/>
+          <circle cx="330" cy="72" r="16" fill="#f1ead9" stroke="#6b6257"/>
+          <path d="M316 58 q14 -12 28 0" fill="none" stroke="#b08a4a" stroke-width="3"/>
+          <path d="M302 106 q-16 34 -10 62" fill="none" stroke="#6b6257" stroke-width="9" stroke-linecap="round"/>
+          <path d="M358 106 q18 32 12 60" fill="none" stroke="#6b6257" stroke-width="9" stroke-linecap="round"/>
+          <path d="M312 150 q18 10 36 0" fill="none" stroke="#c9bda6"/>
+          <path d="M310 178 q20 12 40 0" fill="none" stroke="#c9bda6"/>
+          <path d="M308 206 q22 12 44 0" fill="none" stroke="#c9bda6"/>
+          <!-- 标注 -->
+          <g stroke="#8a8175" stroke-dasharray="3 3" fill="none">
+            <path d="M330 52 L330 34"/><path d="M314 72 L240 72"/><path d="M372 148 L436 148"/><path d="M340 196 L436 196"/>
+          </g>
+          <text class="b" x="330" y="30" text-anchor="middle">冠饰：铁丝做骨，撑起发丝与冠</text>
+          <text class="b" x="236" y="68" text-anchor="end">面相与眼神</text>
+          <text class="s" x="236" y="84" text-anchor="end">是否“看人”</text>
+          <text class="b" x="440" y="144">手印定身份</text>
+          <text class="s" x="440" y="160">施无畏、说法、合十</text>
+          <text class="b" x="440" y="192">衣纹折线</text>
+          <text class="s" x="440" y="208">贴体 or 层叠</text>
+          <text class="b" x="330" y="292" text-anchor="middle">莲座 / 须弥座（下部常被香案遮挡）</text>
+        </svg>
+        <figcaption><b>图 12 · 一尊彩塑的四个看点。</b>民间塑像的水平差异极大，判断好坏就看四处：<b>比例</b>（头身是否协调）、<b>眼神</b>（是否“看人”）、<b>衣纹</b>（有无真实转折）、<b>手</b>（手指是否僵硬）。明代晋东南的匠人把功夫都下在衣纹与冠饰上，所以常“身子板、衣纹活”。<b>现场对照</b>：同殿里几尊像互相比，最容易看出高下。</figcaption>
+      </figure>
+    </div>
+
+    <!-- ============ 六 碑刻拓片 ============ -->
+    <div class="kchap" id="k6">
+      <h2><i>六</i>碑刻与拓片：石头的档案</h2>
+      <p class="lead">一座庙的账本，最后都落在石头上。碑刻记着创建、重修、施主、田产、灾荒、乡约——正史不写的事，碑上写着。<b>拓片</b>是用纸墨从碑面复制下来的“复印本”，看拓片常常比看原石更容易辨字。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 石头上的档案</p>
+        <p class="ks">碑不只是刻字的石头：早期刻像，后期记事，碑阴还留着施主的名字。</p>
+        <figure class="kri">
+          <img src="${IMG("NyGNb7BjyoEOIsxrv7JciMepn5b")}" alt="千佛造像碑，碑身。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北朝</span><b>千佛造像碑，碑身。</b>一块砂石碑上密密排着小佛龛，每龛一佛，底部另开一大龛。这类造像碑既是宗教遗存，也是北朝石刻艺术与信仰的一手材料——看碑先看像，再看字。</figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("HYrNbwVEfoq6tbx2q8yc0i2Xntd")}" alt="《泽州舍利山开化寺修功德记》碑原石" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋 · 1110</span><b>《泽州舍利山开化寺修功德记》碑，原石。</b>碑嵌在墙上，字口还很利落，横排小楷一路到底。读法：首行给碑名，中间记修造经过与施财人，末尾落年款与工匠。这类碑大多能拓，拓本收在本页“碑拓参考”里，可以和原石对着读——石上找字口深浅，纸上认笔画转折。</figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 340" role="img" aria-label="碑的形制与各面名称">
+          <rect x="0" y="0" width="620" height="340" fill="#fffdf8"/>
+          <!-- 碑正面 -->
+          <path d="M180 60 q60 -34 120 0 L300 100 L180 100 Z" fill="#e0d5bd" stroke="#6b6257"/>
+          <rect x="180" y="100" width="120" height="180" fill="#eae2d0" stroke="#6b6257"/>
+          <rect x="230" y="108" width="24" height="52" fill="none" stroke="#8a8175"/>
+          <text class="s" x="242" y="140" text-anchor="middle">额</text>
+          <g stroke="#c9bda6">
+            <line x1="196" y1="176" x2="284" y2="176"/><line x1="196" y1="196" x2="284" y2="196"/>
+            <line x1="196" y1="216" x2="284" y2="216"/><line x1="196" y1="236" x2="284" y2="236"/>
+            <line x1="196" y1="256" x2="284" y2="256"/>
+          </g>
+          <path d="M150 280 L330 280 L346 316 L134 316 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <text class="b" x="240" y="304" text-anchor="middle">碑座（方座 / 龟趺）</text>
+          <text class="b" x="240" y="52" text-anchor="middle">碑首（螭首 / 圭首）</text>
+          <text class="b" x="132" y="140" text-anchor="end">碑额：题名</text>
+          <line x1="136" y1="136" x2="176" y2="136" stroke="#8a8175" stroke-dasharray="3 3"/>
+          <text class="b" x="132" y="206" text-anchor="end">碑身·碑阳</text>
+          <text class="s" x="132" y="224" text-anchor="end">（正面碑文）</text>
+          <line x1="136" y1="200" x2="194" y2="200" stroke="#8a8175" stroke-dasharray="3 3"/>
+          <!-- 侧面 -->
+          <g transform="translate(360,40)">
+            <rect x="0" y="60" width="34" height="180" fill="#e0d5bd" stroke="#6b6257"/>
+            <text class="b" x="52" y="120">碑侧</text>
+            <text class="s" x="52" y="138">常刻捐资人</text>
+            <rect x="110" y="60" width="120" height="180" fill="#f1ead9" stroke="#6b6257"/>
+            <g stroke="#c9bda6"><line x1="126" y1="96" x2="214" y2="96"/><line x1="126" y1="120" x2="196" y2="120"/><line x1="126" y1="144" x2="206" y2="144"/></g>
+            <text class="b" x="170" y="46" text-anchor="middle">碑阴（背面）</text>
+            <text class="s" x="170" y="256" text-anchor="middle">多刻题名、施主、田产</text>
+          </g>
+          <text class="s" x="300" y="336" text-anchor="middle">读碑顺序：先读碑额定名 → 再读碑文叙事 → 最后读碑阴题名找人</text>
+        </svg>
+        <figcaption><b>图 13 · 一块碑的五个面。</b>碑由<b>碑首</b>（螭首或圭首）、<b>碑额</b>（篆书题名）、<b>碑身</b>（碑阳刻碑文）、<b>碑座</b>（方座或龟趺）组成；背面是<b>碑阴</b>，两侧是<b>碑侧</b>。碑阳讲事，碑阴记人，碑侧刻捐资者。<b>现场对照</b>：绕到碑后再读一遍，往往能在这面找到村庄姓氏的源头——西李门《纪荒警世碑》（1877）就是这样把光绪大旱记成了石头的灾荒档案。</figcaption>
+      </figure>
+      </details>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 260" role="img" aria-label="拓片四步工序">
+          <rect x="0" y="0" width="620" height="260" fill="#fffdf8"/>
+          <!-- 四步 -->
+          <g>
+            <rect x="14" y="40" width="136" height="150" rx="10" fill="#f6efe0" stroke="#e2d8c6"/>
+            <text class="r" x="82" y="66" text-anchor="middle">① 洗碑</text>
+            <rect x="40" y="96" width="72" height="60" fill="#e0d5bd" stroke="#6b6257"/>
+            <path d="M52 110 L100 110 M52 126 L92 126 M52 142 L104 142" stroke="#c9bda6"/>
+            <path d="M108 156 q14 -10 10 -24" stroke="#2f5d50" fill="none" stroke-width="2"/>
+            <text class="s" x="82" y="180" text-anchor="middle">剔苔、刮垢、刷净</text>
+          </g>
+          <g>
+            <rect x="162" y="40" width="136" height="150" rx="10" fill="#f6efe0" stroke="#e2d8c6"/>
+            <text class="r" x="230" y="66" text-anchor="middle">② 上纸</text>
+            <rect x="188" y="96" width="72" height="60" fill="#fffdf8" stroke="#6b6257"/>
+            <path d="M196 104 L252 104 L252 148 L196 148 Z" fill="#f1ead9" stroke="#b08a4a" stroke-dasharray="3 3"/>
+            <text class="s" x="230" y="180" text-anchor="middle">宣纸覆碑、清水润湿</text>
+          </g>
+          <g>
+            <rect x="310" y="40" width="136" height="150" rx="10" fill="#f6efe0" stroke="#e2d8c6"/>
+            <text class="r" x="378" y="66" text-anchor="middle">③ 上墨</text>
+            <rect x="336" y="96" width="72" height="60" fill="#f1ead9" stroke="#6b6257"/>
+            <rect x="344" y="104" width="24" height="16" fill="#4a443c"/>
+            <path d="M372 112 q22 6 22 24" stroke="#4a443c" fill="none" stroke-width="2"/>
+            <text class="s" x="378" y="180" text-anchor="middle">扑子轻拓，字口留白</text>
+          </g>
+          <g>
+            <rect x="458" y="40" width="136" height="150" rx="10" fill="#f6efe0" stroke="#e2d8c6"/>
+            <text class="r" x="526" y="66" text-anchor="middle">④ 揭取</text>
+            <rect x="484" y="96" width="72" height="60" fill="#f1ead9" stroke="#6b6257"/>
+            <path d="M500 120 q26 -14 48 0" stroke="#a8331f" fill="none" stroke-width="2"/>
+            <text class="s" x="526" y="180" text-anchor="middle">晾干揭下，题签归档</text>
+          </g>
+          <text class="s" x="310" y="224" text-anchor="middle">拓片是唯一能带走整块碑的办法；原碑严禁私拓、严禁用墨直接上石</text>
+        </svg>
+        <figcaption><b>图 14 · 一张拓片怎么来的。</b>洗碑 → 上纸（宣纸覆面、清水润湿、打实字口）→ 上墨（扑子蘸墨，字口凹处不着墨，纸上就留白字）→ 揭取晾干。<b>现场对照</b>：看拓片上的字是“白字黑底”，凹处留白越干净、笔画越精神，说明拓得越早、石面越完好。字口模糊、墨色发闷的，多半是晚期拓本。</figcaption>
+      </figure>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <h3><span>术语</span>乌金拓与蝉翼拓</h3>
+          <p><em>乌金拓</em>：墨浓而光亮，字口乌黑如金，适合字大、石面平整的碑。<em>蝉翼拓</em>：墨淡而匀，薄如蝉翼，能看出石面细微的剥泐与笔画走势，多用于古碑存档。同一块碑的不同拓本可能相差几十年——字口磨损、后人剜改，都写在纸上。</p>
+        </div>
+        <div class="kcard">
+          <h3><span>价值</span>碑上能读到什么</h3>
+          <p><em>创建与重修</em>：年号、主事者、工匠名。<em>乡村社会</em>：施主名单、田产四至、乡约民规。<em>灾荒与兵乱</em>：西李门《纪荒警世碑》记光绪大旱，逐月记粮价与人相食。<em>戏曲与民俗</em>：庙碑常记赛社、演戏、迎神路线，是研究晋东南“队戏”的原始材料。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 附录 ============ -->
+    <div class="kchap" id="k7">
+      <h2><i>附</i>年表 · 五步 · 词典</h2>
+
+      <div class="panel" style="margin-top:14px">
+        <h2><span class="dot"></span>高平营造年表<small>北魏 — 清</small></h2>
+        <ul class="timeline">
+          <li><div class="dy">北魏</div><div class="ev"><b>羊头山石窟</b>开凿（太和年间起，正始二年 505 有纪年题记），一石一窟，秀骨清像。</div></li>
+          <li><div class="dy">唐</div><div class="ev"><b>西李门二仙庙、团东清化寺</b>始建；羊头山续凿，炎帝信仰与佛教同山并存。</div></li>
+          <li><div class="dy">五代</div><div class="ev"><b>嘉祥寺</b>始建于后周显德年间，殿前立后周广顺三年（953）双石经幢。</div></li>
+          <li><div class="dy">北宋</div><div class="ev"><b>崇明寺</b>（971）、<b>游仙寺</b>（990）相继创建，<b>开化寺大殿</b>（1073）与壁画（1096）、<b>资圣寺毗卢殿</b>落成，宋构与宋画同存。</div></li>
+          <li><div class="dy">金</div><div class="ev"><b>西李门二仙庙</b>（1157）、<b>中坪二仙宫</b>（1172）重修，<b>二郎庙戏台</b>（1183）建成——中国现存纪年最早的戏台。</div></li>
+          <li><div class="dy">元</div><div class="ev"><b>清梦观</b>（1261）、<b>万寿宫</b>（1284）、<b>姬氏民居</b>（1294）、<b>定林寺雷音殿</b>（1317）、<b>古中庙太子殿</b>（1361）陆续建成，减柱造、斜栱、藻井成熟。</div></li>
+          <li><div class="dy">明</div><div class="ev"><b>铁佛寺</b>二十四诸天彩塑、<b>仙翁庙</b>通景壁画、各村庙宇大规模重修，民间信仰定型。</div></li>
+          <li><div class="dy">清</div><div class="ev">村社持续修庙、立碑；<b>西李门《纪荒警世碑》</b>（1877）记下光绪大旱，石头成了灾荒档案。</div></li>
+        </ul>
+      </div>
+
+      <div class="kgrid" style="margin-top:22px">
+        <div class="kcard">
+          <h3><span>方法</span>进村看庙五步</h3>
+          <ol class="list-num">
+            <li>先绕院一圈看<b>台基与山门</b>：台基高低、台阶多少，定庙的等级。</li>
+            <li>看<b>柱子</b>：粗细、侧脚、生起、柱础样式，是最快的断代线索。</li>
+            <li>抬头看<b>斗栱</b>：数出跳、看昂嘴（批竹昂还是琴面昂）、看有没有斜栱。</li>
+            <li>进殿看<b>梁架</b>：彻上明造最见真章，注意有没有减柱、移柱、弯材、断梁。</li>
+            <li>出来看<b>屋顶与脊饰</b>：歇山还是悬山、琉璃脊兽的年代与成色。</li>
+          </ol>
+        </div>
+        <div class="kcard">
+          <h3><span>提示</span>访古注意事项</h3>
+          <p>· 多数国保在村里，庙门钥匙在文管员手上，进村先问“管庙的是哪家”。</p>
+          <p>· 殿内壁画与彩塑<b>禁用闪光灯</b>、禁止触摸、禁止拓印石碑。</p>
+          <p>· 山路与村道窄，会车困难；一天安排 3—4 处比较从容。</p>
+          <p>· 春秋两季光线斜、气温合适，最适合拍木构与看壁画；夏季殿内闷热、冬季部分殿门不开。</p>
+          <p>· 本页年代与开放信息供参考，以文物部门与现场公示为准。</p>
+        </div>
+      </div>
+
+      <div class="kscroll" style="margin-top:22px">
+        <table class="ktab">
+          <tr><th>词</th><th>一句话解释</th></tr>
+          <tr><td><b>铺作</b></td><td>宋代对斗栱的叫法，一朵斗栱称“一朵铺作”，按层数分三至八铺作。</td></tr>
+          <tr><td><b>出跳</b></td><td>斗栱向屋檐方向伸出的次数，一跳约一材高，出跳多则出檐深。</td></tr>
+          <tr><td><b>材分</b></td><td>《营造法式》的模数单位，把建筑各构件按“材”的等级成套配比。</td></tr>
+          <tr><td><b>侧脚</b></td><td>檐柱柱身向室内微倾，增强整体稳定，宋式做法。</td></tr>
+          <tr><td><b>生起</b></td><td>角柱比平柱略高，使檐口两端上翘。</td></tr>
+          <tr><td><b>卷杀</b></td><td>构件端部做成弧线收分，如柱头卷杀、栱头卷杀。</td></tr>
+          <tr><td><b>彻上明造</b></td><td>不做天花，梁架全部露明可见。</td></tr>
+          <tr><td><b>减柱造</b></td><td>省去室内部分金柱，扩大使用空间。</td></tr>
+          <tr><td><b>移柱造</b></td><td>把室内金柱前后移动，改变空间比例。</td></tr>
+          <tr><td><b>额枋 / 大额</b></td><td>柱头之间横向连系的构件，减柱后常用加粗加长的大额枋。</td></tr>
+          <tr><td><b>驼峰</b></td><td>梁上承托上层梁栿的垫木，形似驼背，宋金常见。</td></tr>
+          <tr><td><b>瓜柱</b></td><td>梁上短柱，替代驼峰，元明清常见。</td></tr>
+          <tr><td><b>藻井</b></td><td>顶棚中央凹进的斗栱结构，等级高，常见于佛道殿宇。</td></tr>
+          <tr><td><b>山花</b></td><td>歇山两侧的三角形山面，常做悬鱼、惹草装饰。</td></tr>
+          <tr><td><b>鸱吻</b></td><td>正脊两端的兽头，早期叫鸱尾，取“镇火”之意。</td></tr>
+          <tr><td><b>走兽</b></td><td>戗脊上排列的小兽，数量按等级递减。</td></tr>
+          <tr><td><b>须弥座</b></td><td>叠涩加束腰的定型台座，源自佛座，等级高于普通台基。</td></tr>
+          <tr><td><b>月台</b></td><td>殿前平台，供摆设香案、演戏、聚集。</td></tr>
+          <tr><td><b>经幢</b></td><td>刻经的石柱，唐五代常见，嘉祥寺有后周双经幢。</td></tr>
+          <tr><td><b>碑阴 / 碑侧</b></td><td>碑的背面与两侧，多刻施主题名与捐资记录。</td></tr>
+          <tr><td><b>拓片</b></td><td>纸墨覆碑拓出的复制品，分乌金拓、蝉翼拓等。</td></tr>
+          <tr><td><b>队戏</b></td><td>晋东南古老的村落演剧形式，西李门月台须弥座有《队戏图》石刻。</td></tr>
+        </table>
+      </div>
+    </div>
+`;
+</script>
+
+
+
+
+<!-- ===== 古建知识 · 图解增强版（覆盖旧 viewKnow） ===== -->
+<script>
+function viewKnow(){
+  $("#app").innerHTML = `
+  <div class="detail">
+    <div class="crumb"><a href="#/">古建图谱</a> ／ <span>古建知识</span></div>
+    <div class="section-head" style="margin-top:8px">
+      <h2>看懂一座庙：从构件到朝代</h2>
+      <span class="cnt">6 章 · 12 张实景 + 14 幅图解</span>
+    </div>
+    <p style="max-width:860px;color:var(--ink-2);font-size:14px;margin:0 0 8px">
+      晋东南的古建之所以“密”，是因为这里的村子把庙修了一千年。看懂它们不必背术语：抓住<b>台基、柱子、斗栱、梁架、屋顶</b>五件事，再对着<b>壁画、彩塑、碑刻</b>读一遍，一座庙的年龄和身份就出来了。
+    </p>
+    <p style="max-width:860px;color:var(--ink-3);font-size:13px;margin:0 0 4px">
+      每一章开头都先放<b>实景照片</b>——照片是本地的真房子、真构件，图下写明“这是哪一处、看什么、怎么对照”。想弄清构件名称，再点开下面的<b>“示意图”</b>折起来对照；标着 <b>“三维观察”</b> 的，点开能拖动旋转、上下俯仰、放大细看，各个角度都能看。
+    </p>
+
+    <div class="ktoc">
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k1').scrollIntoView({behavior:'smooth'}),60)"><b>一 · 斗栱</b><span>中国古建的“灵魂”，断代第一线索</span></a>
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k2').scrollIntoView({behavior:'smooth'}),60)"><b>二 · 梁架</b><span>抬梁、穿斗、减柱、断梁、藻井</span></a>
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k3').scrollIntoView({behavior:'smooth'}),60)"><b>三 · 屋顶</b><span>五种屋顶形制与脊饰等级</span></a>
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k4').scrollIntoView({behavior:'smooth'}),60)"><b>四 · 台基与柱</b><span>须弥座、侧脚、生起、柱础</span></a>
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k5').scrollIntoView({behavior:'smooth'}),60)"><b>五 · 壁画彩塑</b><span>一面墙上画了什么、该看哪儿</span></a>
+      <a href="#/know" onclick="setTimeout(()=>document.getElementById('k6').scrollIntoView({behavior:'smooth'}),60)"><b>六 · 碑刻拓片</b><span>石头的档案与四种拓法</span></a>
+    </div>
+
+    <!-- ============ 一 斗栱 ============ -->
+    <div class="kchap" id="k1">
+      <h2><i>一</i>斗栱：把屋檐的重量摊到柱子上去</h2>
+      <p class="lead">斗栱不是装饰，是一套“杠杆+垫块”的传力系统：<b>斗</b>是方形垫块，<b>栱</b>是横置的短木，<b>昂</b>是斜置的长木。它们一层层向外挑出，把出檐很深的屋面荷载收拢到柱头上。所以越古的斗栱越大、越少、越有力；越晚的越小、越多、越像花纹。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 到现场这样看斗栱</p>
+        <p class="ks">示意图标注的是构件名称，实景里这些木头是叠在一起的一团。先认柱头，再顺着斗口往外数。</p>
+        <figure class="kri">
+          <img src="${IMG("STJrb3BcvofoFYxNda6cUH8mnLe")}" alt="崇明寺中佛殿，檐下仰视。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋 · 971</span><b>崇明寺中佛殿，檐下仰视。</b>抬头看檐底：柱头上垫的那块方木是栌斗，从斗口里一层层向外伸出的横木是栱，每伸出一层就垫一个小斗。这套组合把屋檐的重量一路挑出去——所以三开间的小殿，也能出檐很深。</figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("XJE4b78YnoYxWNxOfD3cXg54n9e")}" alt="二郎庙戏台，角柱与柱头铺作。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">金 · 1183</span><b>二郎庙戏台，角柱与柱头铺作。</b>只看一根柱子的顶端：柱头上开花一朵铺作，栱与昂交错向外挑；到了角上，斜向的角栱要同时托住两个方向的檐。金代斗栱还留着宋式的饱满，它是真在承重，不只是装饰。<span class="src">图源：人民网山西公开报道</span></figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 360" role="img" aria-label="斗栱构件分解示意">
+          <rect x="0" y="0" width="620" height="360" fill="#fffdf8"/>
+          <!-- 柱 -->
+          <rect x="146" y="252" width="30" height="88" fill="#e8ddc9" stroke="#8a8175"/>
+          <text x="161" y="352" text-anchor="middle">柱</text>
+          <!-- 栌斗 -->
+          <path d="M136 252 L186 252 L180 226 L142 226 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <!-- 华栱一 -->
+          <rect x="124" y="212" width="196" height="14" rx="3" fill="#e8ddc9" stroke="#6b6257"/>
+          <!-- 散斗 一 -->
+          <rect x="306" y="198" width="20" height="14" fill="#d9c8a6" stroke="#6b6257"/>
+          <!-- 华栱二 -->
+          <rect x="116" y="184" width="258" height="14" rx="3" fill="#e8ddc9" stroke="#6b6257"/>
+          <rect x="360" y="170" width="20" height="14" fill="#d9c8a6" stroke="#6b6257"/>
+          <!-- 华栱三 -->
+          <rect x="108" y="156" width="320" height="14" rx="3" fill="#e8ddc9" stroke="#6b6257"/>
+          <!-- 下昂（斜） -->
+          <path d="M300 158 L470 74 L482 84 L312 168 Z" fill="#dcc9a4" stroke="#6b6257"/>
+          <!-- 令栱 -->
+          <rect x="392" y="60" width="112" height="14" rx="3" fill="#e8ddc9" stroke="#6b6257"/>
+          <rect x="446" y="46" width="20" height="14" fill="#d9c8a6" stroke="#6b6257"/>
+          <!-- 檐槫 -->
+          <circle cx="456" cy="34" r="13" fill="#cdbfa4" stroke="#6b6257"/>
+          <!-- 出跳箭头 -->
+          <line x1="200" y1="292" x2="500" y2="292" stroke="#a8331f" stroke-width="1.2" marker-end="url(#ar1)"/>
+          <defs><marker id="ar1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 z" fill="#a8331f"/></marker></defs>
+          <text class="r" x="350" y="308" text-anchor="middle">出跳方向：一跳一跳往外出挑，越往外屋檐越深</text>
+          <!-- 标注 -->
+          <g stroke="#8a8175" stroke-dasharray="3 3" fill="none">
+            <path d="M142 232 L96 232"/><path d="M124 218 L104 204"/>
+            <path d="M470 78 L500 96"/><path d="M396 66 L368 48"/>
+            <path d="M456 34 L516 34"/><path d="M462 198 L392 182"/>
+          </g>
+          <text class="b" x="94" y="236" text-anchor="end">栌斗</text>
+          <text class="b" x="100" y="200" text-anchor="end">华栱（层层出跳）</text>
+          <text class="b" x="612" y="104" text-anchor="end">下昂</text><text class="s" x="612" y="120" text-anchor="end">斜置长木·杠杆</text>
+          <text class="b" x="364" y="44" text-anchor="end">令栱</text>
+          <text class="b" x="520" y="30">檐槫（承托屋檐）</text>
+          <text class="b" x="466" y="202">散斗（栱间垫块）</text>
+        </svg>
+        <figcaption><b>图 1 · 一朵斗栱的分解。</b>自下而上：柱头 → 栌斗（最大的那块方斗）→ 华栱一跳、两跳、三跳逐层加长 → 最上面一道横栱叫令栱，托住檐槫（檩）；斜穿出去的那根长木是昂，靠柱头里侧的重量压住外端，形成杠杆。<b>现场对照</b>：站在檐下平视，能数清“从栌斗往上叠了几层横木”，就等于数出了出跳数。</figcaption>
+      </figure>
+      </details>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <h3><span>名词</span>斗、栱、昂、耍头</h3>
+          <p><em>斗</em>：方形木垫块，最大的叫栌斗，小一号的叫散斗、交互斗。<em>栱</em>：横置短木，断面呈弓形，按位置分泥道栱、瓜子栱、令栱。<em>昂</em>：斜置的长木，前端下垂如鸟嘴，是唐宋斗栱最关键的身份标志。<em>耍头</em>：最上一层向外伸出的端头，常雕成蚂蚱头、龙首。</p>
+        </div>
+        <div class="kcard">
+          <h3><span>断代</span>看斗栱比看什么都快</h3>
+          <p><em>唐辽</em>：斗栱高约柱高的一半，雄大疏朗，出跳远。<em>宋金</em>：斗栱约柱高三分之一，规整，开始出现斜栱。<em>元</em>：用材变小，真昂与假昂混杂。<em>明清</em>：斗栱缩到柱高五分之一以下，密而繁，多数已不承重、只作装饰；平身科斗栱一朵挨一朵，叫“鎏金斗栱”。</p>
+        </div>
+      </div>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 320" role="img" aria-label="铺作等级与出跳深度对比">
+          <rect x="0" y="0" width="620" height="320" fill="#fffdf8"/>
+          <g stroke="#8a8175" stroke-dasharray="4 4"><line x1="40" y1="250" x2="590" y2="250"/></g>
+          <text class="s" x="40" y="268">柱头一线</text>
+          <!-- 三铺作 -->
+          <g>
+            <rect x="60" y="200" width="26" height="50" fill="#e8ddc9" stroke="#8a8175"/>
+            <path d="M52 200 L94 200 L90 186 L56 186 Z" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="44" y="176" width="86" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="112" y="166" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <text class="b" x="94" y="292" text-anchor="middle">三铺作</text>
+            <text class="s" x="94" y="310" text-anchor="middle">出两跳·小型殿宇</text>
+          </g>
+          <!-- 五铺作 -->
+          <g transform="translate(190,0)">
+            <rect x="60" y="200" width="26" height="50" fill="#e8ddc9" stroke="#8a8175"/>
+            <path d="M52 200 L94 200 L90 186 L56 186 Z" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="40" y="176" width="104" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="134" y="166" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="30" y="152" width="140" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="158" y="142" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <text class="b" x="100" y="292" text-anchor="middle">五铺作</text>
+            <text class="s" x="100" y="310" text-anchor="middle">出三跳·宋金常见</text>
+          </g>
+          <!-- 七铺作 -->
+          <g transform="translate(400,0)">
+            <rect x="70" y="200" width="26" height="50" fill="#e8ddc9" stroke="#8a8175"/>
+            <path d="M62 200 L104 200 L100 186 L66 186 Z" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="48" y="176" width="116" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="154" y="166" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="36" y="152" width="146" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="172" y="142" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="24" y="128" width="176" height="10" fill="#e8ddc9" stroke="#6b6257"/>
+            <rect x="190" y="118" width="14" height="10" fill="#d9c8a6" stroke="#6b6257"/>
+            <text class="b" x="106" y="292" text-anchor="middle">七铺作</text>
+            <text class="s" x="106" y="310" text-anchor="middle">出四跳·崇明寺中佛殿</text>
+          </g>
+          <text class="r" x="570" y="100" text-anchor="end">出跳越多，等级越高</text>
+        </svg>
+        <figcaption><b>图 2 · 铺作等级＝出跳数＋3。</b>宋《营造法式》把斗栱叫“铺作”，数法是从栌斗算起一共叠了几层构件。三铺作出两跳，五铺作出三跳，七铺作出四跳。<b>高平的崇明寺中佛殿（971 年）用七铺作，比《营造法式》成书早一百多年</b>——一个村里的小殿，用着北宋早期最高的做法，这就是晋东南的分量。</figcaption>
+      </figure>
+
+      <div class="kcard">
+        <h3><span>两种昂嘴</span>批竹昂与琴面昂</h3>
+        <p><em>批竹昂</em>：昂嘴斜削一刀，断面像劈开的竹子，线条硬、角度利，是宋式做法的典型。大周村资圣寺毗卢殿的批竹昂是晋东南名品。<em>琴面昂</em>：昂嘴上面微凸如琴面，元代以后流行，明清几乎一律用它。看一个村庙的昂嘴是“劈竹”还是“琴面”，大致就能判断它最后大修在什么年代。</p>
+        <p><em>斜栱</em>：与墙面成 45° 斜着出跳的栱，金元匠人爱用，既补强转角又添劲势。石末宣圣庙正殿、建南济渎庙二道山门的龙形斜耍头都是好例子。</p>
+      </div>
+    </div>
+
+    <!-- ============ 二 梁架 ============ -->
+    <div class="kchap" id="k2">
+      <h2><i>二</i>梁架：屋顶下面那副骨架</h2>
+      <p class="lead">屋架只有两条技术路线：<b>抬梁式</b>（柱上架梁、梁上立短柱再架梁，层层缩短）与<b>穿斗式</b>（柱多而密，用穿枋把柱串成排）。北方官式与庙宇几乎都是抬梁式，南方民居多用穿斗式。进殿抬头，如果能看到一根根梁架裸露、没有天花板，这叫<b>彻上明造</b>——最见真章的地方。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 站在殿里看梁架</p>
+        <p class="ks">没有天花的殿（彻上明造），抬头就是一本结构书：梁压柱、檩压梁、椽压檩。</p>
+        <figure class="kri">
+          <img src="${IMG("Yw40b3Vsfo5JcBxIjb2caf7TnJ4")}" alt="崇明寺殿内，彻上明造梁架。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋</span><b>崇明寺殿内，彻上明造梁架。</b>最下面横着的大木是梁（栿），梁上立短柱、垫斗栱，再往上架檩，檩上密排椽子。一根压一根，屋面的力就这样从屋顶一路传到柱子上。</figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("MuiJbRRXjomEWmxOEmMcPlgvn7d")}" alt="二郎庙殿内，柱头铺作后尾与梁尾。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">金</span><b>二郎庙殿内，柱头铺作后尾与梁尾。</b>看两侧：柱头之上是铺作的后尾，梁尾插进铺作里被斗栱咬住；当中的横木与斜撑把两缝梁架连成一个整体，屋顶才不会向两边散开。<span class="src">图源：人民网山西公开报道</span></figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 300" role="img" aria-label="抬梁式与穿斗式梁架对比">
+          <rect x="0" y="0" width="620" height="300" fill="#fffdf8"/>
+          <line x1="310" y1="20" x2="310" y2="290" stroke="#e2d8c6"/>
+          <!-- 抬梁 -->
+          <text class="b" x="152" y="34" text-anchor="middle">抬梁式</text>
+          <text class="s" x="152" y="52" text-anchor="middle">柱上架梁 · 梁上立瓜柱 · 层层缩短</text>
+          <g stroke="#6b6257" fill="none" stroke-width="1.4">
+            <path d="M56 250 L56 190 M56 190 L248 190 M248 190 L248 250"/>
+            <rect x="124" y="158" width="12" height="32" fill="#e8ddc9"/>
+            <rect x="176" y="158" width="12" height="32" fill="#e8ddc9"/>
+            <path d="M110 158 L110 128 M110 128 L206 128 M206 128 L206 158"/>
+            <rect x="152" y="104" width="12" height="24" fill="#e8ddc9"/>
+            <path d="M128 104 L128 92 M128 92 L188 92 M188 92 L188 104"/>
+            <path d="M30 96 L270 96" stroke="#a8331f" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <path d="M30 250 L30 96 M270 250 L270 96" stroke="#c9bda6"/>
+          </g>
+          <text class="b" x="56" y="268" text-anchor="middle">柱</text>
+          <text class="b" x="152" y="222" text-anchor="middle">大梁（七架梁）</text>
+          <text class="b" x="120" y="150" text-anchor="end">瓜柱</text>
+          <text class="b" x="216" y="122">三架梁</text>
+          <text class="b" x="212" y="84" text-anchor="end">脊瓜柱·脊檩（最高）</text>
+          
+          <!-- 穿斗 -->
+          <text class="b" x="470" y="34" text-anchor="middle">穿斗式</text>
+          <text class="s" x="470" y="52" text-anchor="middle">柱密 · 穿枋串柱 · 不用大梁</text>
+          <g stroke="#6b6257" fill="none" stroke-width="1.4">
+            <path d="M352 250 L352 120 M392 250 L392 104 M432 250 L432 92 M472 250 L472 88 M512 250 L512 92 M552 250 L552 104 M592 250 L592 120"/>
+            <path d="M352 200 L592 200 M352 168 L592 168 M352 136 L592 136" stroke="#d9c8a6"/>
+            <path d="M330 92 L406 92 M430 92 L514 92 M538 92 L614 92" stroke="#a8331f" stroke-width="1.2" stroke-dasharray="5 4"/>
+            <path d="M330 92 L618 92" stroke="#e2d8c6"/>
+          </g>
+          <text class="b" x="470" y="216" text-anchor="middle">穿枋（多道）</text>
+          <text class="r" x="470" y="84" text-anchor="middle">檩条直接落在密柱上</text>
+        </svg>
+        <figcaption><b>图 3 · 抬梁与穿斗的分水岭。</b>抬梁式的关键是“减柱”：跨度越大、柱子越少，殿内越敞亮，但梁必须粗；穿斗式相反，柱密、材细、墙薄，抗震好但室内被柱子切碎。<b>现场对照</b>：抬头能看见一根根粗梁横在柱头上、梁上再立短柱，就是抬梁式；满屋子细柱、柱与柱之间用扁木横串，就是穿斗式。</figcaption>
+      </figure>
+      </details>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 300" role="img" aria-label="崇明寺断梁受力示意">
+          <rect x="0" y="0" width="620" height="300" fill="#fffdf8"/>
+          <text class="b" x="310" y="26" text-anchor="middle">断梁：一根大梁变成两根等长方木</text>
+          <!-- 两段梁 -->
+          <path d="M110 130 L306 130 L306 150 L110 150 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <path d="M314 130 L510 130 L510 150 L314 150 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <line x1="310" y1="120" x2="310" y2="162" stroke="#a8331f" stroke-width="1.6"/>
+          <text class="r" x="310" y="114" text-anchor="middle">接缝</text>
+          <!-- 顺串栿 -->
+          <path d="M150 150 L470 150 L470 172 L150 172 Z" fill="#e8ddc9" stroke="#6b6257"/>
+          <text class="b" x="310" y="190" text-anchor="middle">顺串栿（托住接缝的横木）</text>
+          <!-- 檐柱与斗栱后尾 -->
+          <rect x="96" y="172" width="28" height="86" fill="#e8ddc9" stroke="#8a8175"/>
+          <rect x="496" y="172" width="28" height="86" fill="#e8ddc9" stroke="#8a8175"/>
+          <path d="M96 172 L124 172 L120 158 L100 158 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <path d="M496 172 L524 172 L520 158 L500 158 Z" fill="#d9c8a6" stroke="#6b6257"/>
+          <text class="b" x="60" y="266" text-anchor="middle">檐柱</text>
+          <text class="b" x="560" y="266" text-anchor="middle">檐柱</text>
+          <!-- 力箭头 -->
+          <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#2f5d50"/></marker></defs>
+          <line x1="110" y1="150" x2="110" y2="172" stroke="#2f5d50" stroke-width="1.2" marker-end="url(#ar2)"/>
+          <line x1="250" y1="150" x2="250" y2="172" stroke="#2f5d50" stroke-width="1.2" marker-end="url(#ar2)"/>
+          <line x1="370" y1="150" x2="370" y2="172" stroke="#2f5d50" stroke-width="1.2" marker-end="url(#ar2)"/>
+          <line x1="510" y1="150" x2="510" y2="172" stroke="#2f5d50" stroke-width="1.2" marker-end="url(#ar2)"/>
+          <text class="g" x="310" y="214" text-anchor="middle">荷载经顺串栿分摊到两端斗栱后尾，再压到檐柱上</text>
+        </svg>
+        <figcaption><b>图 4 · 断梁不是断的，是故意的。</b>崇明寺中佛殿的屋顶大梁由<b>两根等长的方木在中线对接</b>，接缝下横一根顺串栿，两端架在前、后檐斗栱的后尾上——弯矩最大的跨中被“悬”起来，压力改由栿分到檐柱。宋代大木料难得，“小材大用”被匠人算成了力学孤例，一撑就是一千年。<b>现场对照</b>：站殿中抬头看正脊下方，能看见梁在中线断开、下面垫着一根横木。</figcaption>
+      </figure>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 330" role="img" aria-label="减柱造与移柱造柱网对比">
+          <rect x="0" y="0" width="620" height="330" fill="#fffdf8"/>
+          <!-- 标准柱网 -->
+          <text class="b" x="105" y="26" text-anchor="middle">标准柱网</text>
+          <g fill="#6b6257">
+            <circle cx="45" cy="60" r="6"/><circle cx="105" cy="60" r="6"/><circle cx="165" cy="60" r="6"/>
+            <circle cx="45" cy="110" r="6"/><circle cx="105" cy="110" r="6"/><circle cx="165" cy="110" r="6"/>
+            <circle cx="45" cy="160" r="6"/><circle cx="105" cy="160" r="6"/><circle cx="165" cy="160" r="6"/>
+            <circle cx="45" cy="210" r="6"/><circle cx="105" cy="210" r="6"/><circle cx="165" cy="210" r="6"/>
+          </g>
+          <rect x="30" y="46" width="150" height="178" fill="none" stroke="#d9c8a6"/>
+          <!-- 减柱 -->
+          <text class="b" x="310" y="26" text-anchor="middle">减柱造</text>
+          <g fill="#6b6257">
+            <circle cx="250" cy="60" r="6"/><circle cx="370" cy="60" r="6"/>
+            <circle cx="250" cy="110" r="6"/><circle cx="370" cy="110" r="6"/>
+            <circle cx="250" cy="160" r="6"/><circle cx="370" cy="160" r="6"/>
+            <circle cx="250" cy="210" r="6"/><circle cx="310" cy="210" r="6"/><circle cx="370" cy="210" r="6"/>
+          </g>
+          <rect x="235" y="46" width="150" height="178" fill="none" stroke="#d9c8a6"/>
+          <text class="r" x="310" y="138" text-anchor="middle">抽掉</text>
+          <text class="r" x="310" y="154" text-anchor="middle">金柱</text>
+          <!-- 移柱 -->
+          <text class="b" x="515" y="26" text-anchor="middle">移柱造</text>
+          <g fill="#6b6257">
+            <circle cx="455" cy="60" r="6"/><circle cx="515" cy="60" r="6"/><circle cx="575" cy="60" r="6"/>
+            <circle cx="455" cy="110" r="6"/><circle cx="575" cy="110" r="6"/>
+            <circle cx="455" cy="160" r="6"/><circle cx="575" cy="160" r="6"/>
+            <circle cx="455" cy="210" r="6"/><circle cx="515" cy="210" r="6"/><circle cx="575" cy="210" r="6"/>
+          </g>
+          <circle cx="515" cy="135" r="6" fill="none" stroke="#a8331f" stroke-dasharray="3 3"/>
+          <line x1="515" y1="120" x2="515" y2="104" stroke="#a8331f" stroke-dasharray="3 3"/>
+          <text class="r" x="592" y="140" text-anchor="end">前移</text>
+          <rect x="440" y="46" width="150" height="178" fill="none" stroke="#d9c8a6"/>
+          <text class="s" x="310" y="268" text-anchor="middle">灰点＝柱子；进退柱位置不动，只动室内金柱</text>
+          <text class="s" x="310" y="292" text-anchor="middle">目的都一样：让佛坛前空出来，能站人、能演戏、能办仪式</text>
+        </svg>
+        <figcaption><b>图 5 · 减柱与移柱：金元匠人的“空间魔法”。</b>减柱造是把室内一两排金柱直接省掉，移柱造是把金柱往前后挪，都是为了腾出礼佛、演剧的完整空间。代价是梁架要改用更粗更长的大额枋、弯材来补，所以这类殿里常能看见弯曲的原木大梁、粗壮的额枋。<b>高平样本</b>：嘉祥寺毗卢殿、大周村汤王庙、石末宣圣庙正殿、游仙寺毗卢殿。</figcaption>
+      </figure>
+
+      <div class="kgrid">
+        <div class="kcard">
+          <h3><span>顶棚</span>彻上明造、天花与藻井</h3>
+          <p><em>彻上明造</em>：不做顶棚，梁架全部露明，抬头就是一部木构教科书。宋金殿宇多数如此。<em>天花</em>：用方格木板把梁架遮住，明清常见。<em>藻井</em>：屋顶正中向上凹进的华丽结构，用斗栱层层收分。古中庙太子殿（无梁殿）的元代八角藻井不用一根大梁；定林寺观音阁的元代莲花藻井八组斗栱如莲瓣，通体榫卯、不施一钉，中心嵌金代琉璃莲心。</p>
+        </div>
+        <div class="kcard">
+          <h3><span>看梁架的顺序</span>三步不迷路</h3>
+          <div class="kstep"><b>1</b><span>数几架梁：进深方向最下面那根梁叫几架梁（七架、五架），数它上面的檩数（几根檩＝几架）。</span></div>
+          <div class="kstep"><b>2</b><span>看瓜柱还是驼峰：梁上用短柱承托叫瓜柱，用垫木叫驼峰；驼峰多见宋金，瓜柱多见元明清。</span></div>
+          <div class="kstep"><b>3</b><span>找特殊做法：弯材、减柱、移柱、断梁、无梁——这四样任意一样出现，这座殿就值得记一笔。</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ 三 屋顶 ============ -->
+    <div class="kchap" id="k3">
+      <h2><i>三</i>屋顶：等级写在轮廓上</h2>
+      <p class="lead">古建的等级不在门上，在屋顶上。<b>重檐庑殿 &gt; 单檐庑殿 &gt; 歇山 &gt; 悬山 &gt; 硬山</b>，攒尖用于亭、塔与方形殿。高平的国保以<b>单檐歇山与悬山</b>为主：歇山四面出檐、山花外露，是宋金以来最常用的高等级做法；悬山两面坡、山墙外挑，多见于村庙与民居。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 从正面和侧面看屋顶</p>
+        <p class="ks">看屋顶先分三段：脊、坡、檐。再站到侧面，屋顶形制一眼就分得清。</p>
+        <figure class="kri">
+          <img src="${IMG("PC8ebhhQooVXkPx2xVWcOkTvn5b")}" alt="游仙寺正殿正面。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">宋</span><b>游仙寺正殿正面。</b>从上往下三层：最上是正脊，脊端翘起的是脊饰；坡面铺瓦，瓦垄一道道垂下来；檐口一排瓦当与滴水。宋金建筑的正脊多用瓦条垒砌，脊饰比明清克制得多。</figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("NvK4bDmd3oHqXbxZss8cOW37noh")}" alt="崇明寺中佛殿侧面。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋</span><b>崇明寺中佛殿侧面。</b>侧面最看得出形制：这是一座单檐歇山——一条正脊、四条垂脊，山面还挂着一段三角形的山坡（山花）。檐口从中间向两端微微升起，叫生起；出檐全靠檐下的斗栱挑出来，所以檐底看起来像一排牙齿。</figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 240" role="img" aria-label="五种屋顶形制对比">
+          <rect x="0" y="0" width="620" height="240" fill="#fffdf8"/>
+          <!-- 庑殿 -->
+          <g transform="translate(14,0)">
+            <path d="M6 92 L30 40 L78 40 L102 92 Z" fill="#dcc9a4" stroke="#6b6257"/>
+            <rect x="22" y="92" width="64" height="52" fill="#f1ead9" stroke="#8a8175"/>
+            <line x1="30" y1="40" x2="78" y2="40" stroke="#a8331f" stroke-width="2"/>
+            <text class="b" x="54" y="168" text-anchor="middle">庑殿</text>
+            <text class="s" x="54" y="186" text-anchor="middle">四面坡·最高</text>
+            <text class="s" x="54" y="204" text-anchor="middle">正脊一条</text>
+          </g>
+          <!-- 歇山 -->
+          <g transform="translate(134,0)">
+            <path d="M6 92 L30 40 L78 40 L102 92 Z" fill="#dcc9a4" stroke="#6b6257"/>
+            <path d="M22 92 L30 68 L44 68 L44 92 Z" fill="#a8331f" opacity=".18" stroke="#6b6257"/>
+            <path d="M86 92 L78 68 L64 68 L64 92 Z" fill="#a8331f" opacity=".18" stroke="#6b6257"/>
+            <rect x="22" y="92" width="64" height="52" fill="#f1ead9" stroke="#8a8175"/>
+            <line x1="30" y1="40" x2="78" y2="40" stroke="#a8331f" stroke-width="2"/>
+            <text class="b" x="54" y="168" text-anchor="middle">歇山</text>
+            <text class="s" x="54" y="186" text-anchor="middle">四面坡＋山花</text>
+            <text class="s" x="54" y="204" text-anchor="middle">高平国保最多</text>
+          </g>
+          <!-- 悬山 -->
+          <g transform="translate(254,0)">
+            <path d="M-2 92 L54 40 L110 92 Z" fill="#dcc9a4" stroke="#6b6257"/>
+            <rect x="22" y="92" width="64" height="52" fill="#f1ead9" stroke="#8a8175"/>
+            <line x1="-2" y1="92" x2="110" y2="92" stroke="#a8331f" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text class="b" x="54" y="168" text-anchor="middle">悬山</text>
+            <text class="s" x="54" y="186" text-anchor="middle">两坡·屋檐出山墙</text>
+            <text class="s" x="54" y="204" text-anchor="middle">村庙常见</text>
+          </g>
+          <!-- 硬山 -->
+          <g transform="translate(374,0)">
+            <path d="M18 92 L54 40 L90 92 Z" fill="#dcc9a4" stroke="#6b6257"/>
+            <rect x="22" y="92" width="64" height="52" fill="#f1ead9" stroke="#8a8175"/>
+            <line x1="18" y1="92" x2="90" y2="92" stroke="#a8331f" stroke-width="1.4" stroke-dasharray="4 3"/>
+            <text class="b" x="54" y="168" text-anchor="middle">硬山</text>
+            <text class="s" x="54" y="186" text-anchor="middle">两坡·与山墙齐</text>
+            <text class="s" x="54" y="204" text-anchor="middle">晚近民居</text>
+          </g>
+          <!-- 攒尖 -->
+          <g transform="translate(494,0)">
+            <path d="M54 34 L104 92 L4 92 Z" fill="#dcc9a4" stroke="#6b6257"/>
+            <circle cx="54" cy="30" r="7" fill="#a8331f"/>
+            <rect x="24" y="92" width="60" height="52" fill="#f1ead9" stroke="#8a8175"/>
+            <text class="b" x="54" y="168" text-anchor="middle">攒尖</text>
+            <text class="s" x="54" y="186" text-anchor="middle">四面聚顶·亭塔殿</text>
+            <text class="s" x="54" y="204" text-anchor="middle">顶上有宝顶</text>
+          </g>
+        </svg>
+        <figcaption><b>图 6 · 五种屋顶一眼分开。</b>关键看两件事：<b>几条坡</b>、<b>山墙那面出不出屋檐</b>。四条坡都往一个正脊上收的是庑殿；上部两坡、下部四面坡、两侧露出一块三角形山花的是歇山；只有前后两坡、屋檐伸出山墙之外是悬山；屋檐与山墙平齐、山墙砖直接砌到顶是硬山。<b>现场对照</b>：绕到殿的山墙一侧看屋檐有没有“挑出去”，悬山/歇山/庑殿都会挑，硬山不挑。</figcaption>
+      </figure>
+      </details>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 300" role="img" aria-label="歇山屋顶脊饰位置示意">
+          <rect x="0" y="0" width="620" height="300" fill="#fffdf8"/>
+          <line x1="330" y1="40" x2="330" y2="250" stroke="#e2d8c6" stroke-dasharray="4 4"/>
+          <!-- 正立面 -->
+          <text class="b" x="180" y="30" text-anchor="middle">正立面：数脊</text>
+          <path d="M60 150 L110 120 L150 70 L210 70 L250 120 L300 150 Z" fill="#dcc9a4" stroke="#6b6257"/>
+          <line x1="150" y1="70" x2="210" y2="70" stroke="#a8331f" stroke-width="5"/>
+          <path d="M146 72 q-14 -4 -12 -20 q12 4 12 12 z" fill="#a8331f"/>
+          <path d="M214 72 q14 -4 12 -20 q-12 4 -12 12 z" fill="#a8331f"/>
+          <line x1="150" y1="70" x2="110" y2="120" stroke="#2f5d50" stroke-width="3"/>
+          <line x1="210" y1="70" x2="250" y2="120" stroke="#2f5d50" stroke-width="3"/>
+          <line x1="110" y1="120" x2="60" y2="150" stroke="#b08a4a" stroke-width="3"/>
+          <line x1="250" y1="120" x2="300" y2="150" stroke="#b08a4a" stroke-width="3"/>
+          <circle cx="102" cy="126" r="3" fill="#1d1a16"/><circle cx="90" cy="134" r="3" fill="#1d1a16"/><circle cx="78" cy="142" r="3" fill="#1d1a16"/>
+          <rect x="90" y="150" width="180" height="60" fill="#f6efe0" stroke="#8a8175"/>
+          <g stroke="#8a8175" stroke-dasharray="3 3" fill="none">
+            <path d="M180 66 L180 50"/><path d="M232 64 L258 62"/><path d="M132 96 L96 92"/><path d="M74 158 L58 176"/>
+          </g>
+          <text class="b" x="180" y="46" text-anchor="middle" fill="#a8331f">正脊</text>
+          <text class="r" x="262" y="60">鸱吻</text>
+          <text class="g" x="92" y="88" text-anchor="end">垂脊</text>
+          <text class="b" x="54" y="180" text-anchor="end" fill="#b08a4a">戗脊</text>
+          <text class="s" x="180" y="232" text-anchor="middle">脊上小兽＝走兽，最前一只为“仙人骑凤”</text>
+          <text class="s" x="180" y="252" text-anchor="middle">一条正脊＋四条垂脊＋四条戗脊＝“九脊殿”</text>
+
+          <!-- 侧立面 -->
+          <text class="b" x="470" y="30" text-anchor="middle">侧立面：山花与悬鱼</text>
+          <path d="M400 150 L470 70 L540 150 Z" fill="#cdb894" stroke="#6b6257"/>
+          <path d="M404 146 L470 74 L536 146" fill="none" stroke="#b08a4a" stroke-width="4"/>
+          <path d="M462 88 q9 12 0 22 q-9 -10 0 -22 z" fill="#a8331f"/>
+          <rect x="424" y="150" width="92" height="60" fill="#f6efe0" stroke="#8a8175"/>
+          <g stroke="#8a8175" stroke-dasharray="3 3" fill="none">
+            <path d="M470 116 L470 128"/><path d="M484 88 L512 78"/>
+          </g>
+          <text class="b" x="470" y="126" text-anchor="middle">山花</text>
+          <text class="r" x="516" y="76">悬鱼</text>
+          <text class="b" x="546" y="120">博风板</text>
+          <text class="s" x="470" y="196" text-anchor="middle">山花是三角形的山墙立面，多为木板</text>
+          <text class="s" x="470" y="232" text-anchor="middle">悬鱼钉在山花尖下，博风板压住两坡边</text>
+        </svg>
+        <figcaption><b>图 7 · 一条脊一套说法。</b>正脊是屋脊最高那条横脊，两端翘起的兽头叫<b>鸱吻</b>（早期叫鸱尾）；从正脊两端斜下来的叫<b>垂脊</b>；歇山山花下角再斜到檐角的叫<b>戗脊</b>，戗脊上排的小兽就是<b>走兽</b>，最前头领队的是“仙人骑凤”。山花上垂下的鱼形木板叫<b>悬鱼</b>。<b>现场对照</b>：数脊的条数就能分辨屋顶类型，看脊饰的琉璃成色能大致判断最后一次大修的年代。</figcaption>
+      </figure>
+
+      <div class="kcard">
+        <h3><span>材料</span>琉璃脊与布瓦顶</h3>
+        <p>晋东南的庙顶分两路：<em>布瓦（灰陶）</em>朴素，村庙多用；<em>琉璃</em>亮丽，多为明清重修时乡绅捐资所加，黄、绿、孔雀蓝三色最常见。看琉璃别只看颜色，要看<b>胎质与釉面开片</b>：明代琉璃釉厚、色泽沉，清代偏亮、胎薄。高平铁佛寺、开化寺一带的明代琉璃脊饰，狮子、力士、花卉堆塑繁密，是“屋顶上的雕塑展”。</p>
+      </div>
+    </div>
+
+    <!-- ============ 四 台基与柱 ============ -->
+    <div class="kchap" id="k4">
+      <h2><i>四</i>台基与柱：等级的底座与断代的指纹</h2>
+      <p class="lead">台基定身份，柱础与柱子定年代。看庙先看脚：台基越高、踏道越多、月台越宽，庙的地位越高；柱础的样式则是最容易被忽略、也最好用的断代线索。</p>
+
+      
+      <div class="kreal">
+        <p class="kh">实景对照 · 蹲下看台基，低头看柱脚</p>
+        <p class="ks">台基、踏道、柱础是最容易被忽略的三处，却最能断年代、看做法。</p>
+        <figure class="kri">
+          <img src="${IMG("Gu9Hbo5jxoGZnsxE94hcMmKUnnd")}" alt="姬氏民居，柱与柱础。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">元 · 1294</span><b>姬氏民居，柱与柱础。</b>柱子不直接落地，下面垫一块石础。这块是素面覆盆式：只做出一个圆鼓的坡面，不雕花。元代民居的做法就是结实、省工，把力气花在料上而不是花在花上。<span class="src">图源：人民网山西公开报道</span></figcaption>
+        </figure>
+        <figure class="kri">
+          <img src="${IMG("J1l5biIlKoulZKxpaKAcrkWdnob")}" alt="开化寺大雄宝殿，台基与踏道。" loading="lazy" decoding="async">
+          <figcaption><span class="tag">北宋 · 1073</span><b>开化寺大雄宝殿，台基与踏道。</b>从台阶往上看：殿身坐在砖石台基上，台基边缘铺一圈压阑石，前面接踏道。柱子也不是笔直站着的——柱脚略向外撇叫侧脚，角柱比中间柱略高叫生起，整座殿因此看着稳而不僵。</figcaption>
+        </figure>
+      </div>
+      <details class="kdia">
+        <summary>示意图 · 点开对照结构关系</summary>
+        <figure class="kfig">
+        <svg viewBox="0 0 620 300" role="img" aria-label="台基类型与须弥座分层">
+          <rect x="0" y="0" width="620" height="300" fill="#fffdf8"/>
+          <!-- 素台基+踏道 -->
+          <text class="b" x="130" y="26" text-anchor="middle">普通台基与踏道</text>
+          <path d="M40 120 L220 120 L220 200 L40 200 Z" fill="#eae2d0" stroke="#6b6257"/>
+          <path d="M220 140 L268 140 L268 200 L220 200 Z" fill="#e0d5bd" stroke="#6b6257"/>
+          <path d="M220 168 L268 168" stroke="#6b6257"/>
+          <path d="M220 188 L268 188" stroke="#6b6257"/>
+          <text class="b" x="130" y="164" text-anchor="middle">台身（夯土+砖包）</text>
+          <text class="b" x="244" y="224" text-anchor="middle">踏道</text>
+          <text class="s" x="244" y="242" text-anchor="middle">级数＝等级</text>
+          <text class="b" x="130" y="222" text-anchor="middle">阶条石（压边石）</text>
+          <text class="s" x="130" y="244" text-anchor="middle">台面高出台外地面，防潮、防雨水倒灌</text>
+          <!-- 须弥座 -->
+          <text class="b" x="405" y="26" text-anchor="middle">须弥座（等级最高）</text>
+          <g stroke="#6b6257" fill="#eae2d0">
+            <rect x="330" y="60" width="150" height="14"/>
+            <rect x="336" y="74" width="138" height="12" fill="#e0d5bd"/>
+            <rect x="344" y="86" width="122" height="26" fill="#f1ead9"/>
+            <rect x="336" y="112" width="138" height="12" fill="#e0d5bd"/>
+            <rect x="330" y="124" width="150" height="14"/>
+            <rect x="324" y="138" width="162" height="16" fill="#d9c8a6"/>
+          </g>
+          <g stroke="#8a8175" stroke-dasharray="3 3" fill="none">
+            <path d="M480 67 L498 67"/><path d="M467 99 L498 99"/><path d="M480 131 L498 131"/><path d="M486 146 L498 146"/>
+          </g>
+          <text class="b" x="502" y="71">上枋</text>
+          <text class="b" x="502" y="103">束腰</text>
+          <text class="s" x="502" y="119">雕壸门、力士</text>
+          <text class="b" x="502" y="135">下枋</text>
+          <text class="b" x="502" y="150">圭角</text>
+          <text class="s" x="405" y="196" text-anchor="middle">上枭、下枭是束腰上下那两道弧面</text>
+          <text class="s" x="405" y="216" text-anchor="middle">佛坛、月台、碑座常用；高平西李门二仙庙月台</text>
+          <text class="s" x="405" y="236" text-anchor="middle">须弥座上的《队戏图》《巾舞图》是金代演出实录</text>
+        </svg>
+        <figcaption><b>图 8 · 台基越复杂，庙越有身份。</b>普通台基是夯土外包砖石，压一层阶条石；须弥座是“叠涩＋束腰”的定型做法，出自佛座，等级高于普通台基，常配月台与多级踏道。<b>现场对照</b>：绕着台基走一圈，看有没有束腰、束腰上有没有雕刻；再看踏道几级——三出陛（三道路）多属高等级庙宇。</figcaption>
+      </figure>
+      </details>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 280" role="img" aria-label="侧脚与生起示意">
+          <rect x="0" y="0" width="620" height="280" fill="#fffdf8"/>
+          <!-- 虚线基准 -->
+          <g stroke="#c9bda6" stroke-dasharray="5 4">
+            <line x1="120" y1="52" x2="120" y2="230"/>
+            <line x1="230" y1="52" x2="230" y2="230"/>
+            <line x1="340" y1="52" x2="340" y2="230"/>
+            <line x1="450" y1="52" x2="450" y2="230"/>
+            <line x1="560" y1="52" x2="560" y2="230"/>
+            <line x1="96" y1="120" x2="584" y2="120"/>
+          </g>
+          <!-- 柱子：角柱高、微向内倾 -->
+          <g fill="#e8ddc9" stroke="#6b6257">
+            <path d="M108 60 L132 60 L130 232 L110 232 Z"/>
+            <path d="M220 78 L244 78 L241 232 L223 232 Z"/>
+            <path d="M330 86 L354 86 L351 232 L333 232 Z"/>
+            <path d="M438 78 L462 78 L459 232 L441 232 Z"/>
+            <path d="M550 60 L574 60 L572 232 L552 232 Z"/>
+          </g>
+          <!-- 檩 -->
+          <path d="M104 60 Q341 82 578 60" fill="none" stroke="#6b6257" stroke-width="2"/>
+          <!-- 生起箭头 -->
+          <defs><marker id="ar3" markerWidth="9" markerHeight="9" refX="7" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" fill="#a8331f"/></marker></defs>
+          <line x1="140" y1="44" x2="342" y2="44" stroke="#a8331f" stroke-width="1.2" marker-end="url(#ar3)"/>
+          <text class="r" x="250" y="34" text-anchor="middle">生起：角柱比平柱高</text>
+          <line x1="100" y1="206" x2="88" y2="140" stroke="#2f5d50" stroke-width="1.4" marker-end="url(#ar3)"/>
+          
+          <text class="g" x="98" y="214" text-anchor="end">侧脚：柱身</text><text class="g" x="98" y="230" text-anchor="end">向内微倾</text>
+          <text class="s" x="340" y="262" text-anchor="middle">夸张示意图（实际侧脚约为柱高的 1/100，生起仅数寸）</text>
+        </svg>
+        <figcaption><b>图 9 · 柱子不是笔直的。</b><em>侧脚</em>：檐柱柱身向室内微微倾斜，让整座木构“向内收”成一个稳定的整体；<em>生起</em>：从当心间向两梢间，柱子一根比一根略高，使檐口形成两端上翘的曲线，也叫“起翘”。这两点是宋式做法的硬指标，明清官式基本不用。<b>现场对照</b>：站在殿正前方眯眼顺着檐口看，檐线若两端上翘、柱头略向内倒，就是早期做法。</figcaption>
+      </figure>
+
+      <figure class="kfig">
+        <svg viewBox="0 0 620 250" role="img" aria-label="三种柱础样式">
+          <rect x="0" y="0" width="620" height="250" fill="#fffdf8"/>
+          <!-- 素覆盆 -->
+          <g>
+            <path d="M46 150 q0 -34 54 -34 q54 0 54 34 z" fill="#eae2d0" stroke="#6b6257"/>
+            <rect x="60" y="150" width="80" height="24" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="82" y="96" width="36" height="22" fill="#e8ddc9" stroke="#6b6257"/>
+            <text class="b" x="100" y="200" text-anchor="middle">素覆盆</text>
+            <text class="s" x="100" y="220" text-anchor="middle">宋金常见·无雕饰</text>
+          </g>
+          <!-- 莲瓣覆盆 -->
+          <g>
+            <path d="M216 150 q0 -34 54 -34 q54 0 54 34 z" fill="#eae2d0" stroke="#6b6257"/>
+            <g stroke="#b08a4a" fill="none">
+              <path d="M232 150 q6 -26 18 -30"/><path d="M252 150 q6 -30 20 -32"/>
+              <path d="M278 150 q2 -32 18 -32"/><path d="M304 150 q-2 -30 14 -30"/>
+              <path d="M324 150 q-10 -24 -20 -26"/>
+            </g>
+            <rect x="230" y="150" width="80" height="24" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="252" y="96" width="36" height="22" fill="#e8ddc9" stroke="#6b6257"/>
+            <text class="b" x="270" y="200" text-anchor="middle">莲瓣覆盆</text>
+            <text class="s" x="270" y="220" text-anchor="middle">三嵕庙·宋代做法</text>
+          </g>
+          <!-- 鼓镜 -->
+          <g>
+            <path d="M398 150 q0 -20 40 -20 q40 0 40 20 q0 12 -40 12 q-40 0 -40 -12 z" fill="#eae2d0" stroke="#6b6257"/>
+            <rect x="392" y="150" width="92" height="24" fill="#d9c8a6" stroke="#6b6257"/>
+            <rect x="422" y="112" width="32" height="20" fill="#e8ddc9" stroke="#6b6257"/>
+            <text class="b" x="438" y="200" text-anchor="middle">鼓镜（素覆盆简化）</text>
+            <text class="s" x="438" y="220" text-anchor="middle">元明清·素面砂石</text>
+          </g>
+          <text class="s" x="540" y="120" text-anchor="middle">均由上往下看是</text>
+          <text class="s" x="540" y="138" text-anchor="middle">圆形或方形</text>
+          <text class="s" x="540" y="156" text-anchor="middle">剖面示意</text>
+        </svg>
+        <figcaption><b>图 10 · 柱础是最便宜的断代工具。</b>覆盆＝柱脚下面那块像倒扣盆的石头，作用是隔潮、分散压力。素面覆盆多见于宋金，莲瓣雕饰多见于宋，鼓镜式（上下收分、简化的覆盆）元代以后普遍。姬氏民居的素面覆盆砂石础，是元代民居的典型。<b>现场对照</b>：蹲下来摸一圈柱脚，看是光面、有莲瓣、还是规整的鼓形。</figcaption>
+      </figure>
+
+      <div class="kscroll">
+        <table class="ktab">
+          <tr><th>构件</th><th>早期（唐宋金）</th><th>晚期（元明清）</th><th>高平实例</th></tr>
+          <tr><td>斗栱</td><td>雄大，约柱高 1/2～1/3，真昂</td><td>小而密，假昂、装饰化</td><td>崇明寺七铺作 / 各村明清庙</td></tr>
+          <tr><td>柱子</td><td>有侧脚、生起，柱头卷杀</td><td>垂直，柱头平齐</td><td>开化寺大殿 / 铁佛寺</td></tr>
+          <tr><td>柱础</td><td>覆盆、莲瓣</td><td>鼓镜、素面</td><td>三嵕庙 / 姬氏民居</td></tr>
+          <tr><td>梁架</td><td>彻上明造、驼峰、弯材</td><td>天花、瓜柱、直材</td><td>资圣寺毗卢殿 / 定林寺雷音殿</td></tr>
+          <tr><td>屋顶</td><td>歇山、悬山，檐口起翘</td><td>硬山增多，脊饰繁密</td><td>游仙寺 / 各村社庙</td></tr>
+        </table>
+      </div>
+    </div>
+
+    ${KB}
+  </div>`;
+  bindKnow3D();
+}
+</script>
+
+<script>if((location.hash||'').startsWith('#/know')){render();}</script>
 </body>
 </html>
