@@ -479,13 +479,13 @@ footer b{color:var(--ink-2)}
 <style>
 /* ================= 古建知识 · 三维观察 ================= */
 .kfig{position:relative}
-.btn3dwrap{text-align:right;margin:0 0 6px}
+.btn3dwrap{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:10px 0 4px;padding:9px 10px;border:1px dashed rgba(43,38,32,.22);border-radius:12px;background:#fbf7ee}.btn3dwrap .hint3d{font-size:12px;color:var(--ink-3);line-height:1.5}
 .cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:2px 0 12px}
 .cols3 .c3{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:6px}
 .cols3 .c3 b{font-family:var(--serif);font-size:14.5px}
 .cols3 .c3 span{font-size:12.5px;color:var(--ink-3);line-height:1.7;flex:1}
-.cols3 .c3 .btn3d{align-self:flex-start;margin-top:2px}
-.btn3d{display:inline-flex;align-items:center;gap:6px;background:#2b2620;color:#f4e9d2;border:1px solid #4a4235;border-radius:20px;padding:7px 13px;font-size:12px;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
+.cols3 .c3 .btn3d{align-self:stretch;justify-content:center;margin-top:2px}@media(max-width:600px){.panel.p3d .cols3{grid-template-columns:1fr}}.panel.p3d{border:1px solid rgba(43,38,32,.16);box-shadow:0 12px 28px rgba(43,38,32,.10);background:linear-gradient(180deg,#fffdf8,#fbf6ec)}.panel.p3d>.d-panel-h,.panel.p3d h2{position:relative}.badge3d{display:inline-block;margin-left:8px;font-family:var(--sans);font-size:11px;font-weight:400;background:var(--red);color:#fff;border-radius:999px;padding:2px 8px;vertical-align:2px;letter-spacing:.02em}
+.btn3d{display:inline-flex;align-items:center;gap:6px;background:#2b2620;color:#f4e9d2;border:1px solid #4a4235;border-radius:20px;padding:10px 16px;font-size:13px;line-height:1;box-shadow:0 6px 14px rgba(0,0,0,.18);cursor:pointer;letter-spacing:.02em}
 .btn3d::before{content:"⟳";font-size:13px;line-height:1}
 .btn3d:active{background:#3b342a}
 .m3d{position:fixed;inset:0;z-index:9998;background:#100e0b;display:flex;flex-direction:column;color:#efe6d3;overflow:hidden}
@@ -808,9 +808,9 @@ function bindKnow3D(){
   const map = {k1:"dougong", k2:"frame", k3:"roof", k4:"base", k6:"stele"};
   Object.keys(map).forEach(id=>{
     const chap = document.getElementById(id);
-    if(!chap) return;
-    const fig = chap.querySelector("figure.kfig");
-    if(!fig || fig.querySelector(".btn3d")) return;
+    if(!chap || chap.querySelector(".btn3d")) return;
+    const anchor = chap.querySelector(".kreal") || chap.querySelector("figure.kfig") || chap.querySelector("h2");
+    if(!anchor) return;
     const wrap = document.createElement("div");
     wrap.className = "btn3dwrap";
     const b = document.createElement("button");
@@ -818,11 +818,14 @@ function bindKnow3D(){
     b.type = "button";
     b.dataset.m3d = map[id];
     b.textContent = "三维观察 · 旋转 + 实景对照";
+    const hint = document.createElement("span");
+    hint.className = "hint3d";
+    hint.textContent = "拖动旋转 · 双指缩放 · 5 个标准视角";
     wrap.appendChild(b);
-    fig.insertBefore(wrap, fig.firstChild);
+    wrap.appendChild(hint);
+    anchor.appendChild(wrap);
   });
 }
-
 /* ================= 古建图谱 · 站点三维结构 ================= */
 function dougongModel(o){
   o = o || {};
@@ -1057,14 +1060,14 @@ function site3dList(s){
 function struct3D(s){
   const list = site3dList(s);
   if(!list.length) return "";
-  return `<div class="panel">
-    <h2><span class="dot"></span>三维结构<small>示意模型 · 可各角度旋转</small></h2>
+  return `<div class="panel p3d">
+    <h2><span class="dot"></span>三维观察<span class="badge3d">可拖动</span><small>拖动旋转 · 双指缩放 · 5 个视角 · 实景对照</small></h2>
     <div class="cols3">
       ${list.map(it=>`
         <div class="c3">
           <b>${esc(it.t)}</b>
           <span>${esc(it.d||"")}</span>
-          <button class="btn3d" type="button" data-m3d="${it.k}" data-m3d-opts='${JSON.stringify(it.o||{}).replace(/'/g,"&#39;")}'>三维观察 · 旋转 + 实景对照</button>
+          <button class="btn3d" type="button" data-m3d="${it.k}" data-m3d-opts='${JSON.stringify(it.o||{}).replace(/'/g,"&#39;")}'>三维观察</button>
         </div>`).join("")}
     </div>
     <p class="note">模型按文献著录的形制特征（开间、铺作数、梁架层数、屋顶形制）搭的示意件，用于理解结构关系，不是测绘模型；实际尺寸与细部以现场和文物部门档案为准。</p>
@@ -2450,8 +2453,8 @@ viewSite = function(id){
     <div class="crumb"><a href="#/">古建图谱</a> ／ ${esc(s.town)} · ${esc(s.village)} ／ <span>${esc(s.name)}</span></div>
     ${hero}
     <div class="tierline"><span>${TIER_CN[s.tier]}</span><span>${esc(s.batch)}</span><span>${esc(s.era)}</span><span>${esc(s.type)}</span></div>
-    ${audioBlock(s)}
     ${struct3D(s)}
+    ${audioBlock(s)}
     ${galleryBlock(s)}
 
     <div class="d-layout">
